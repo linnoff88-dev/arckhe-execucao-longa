@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Execução Longa — agentes que trabalham horas e dias sem perder o rumo</title>
 <meta name="description" content="Como usar execuções longas no Codex (/goal) e no Claude Code: objetivo verificável, arquivos de estado, ciclo contínuo, guardrails e métricas. Pesquisa de out/2026.">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/execucao-longa/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/execucao-longa/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/execucao-longa/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -39,8 +39,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .ARCKHÉ:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -104,9 +104,9 @@
   <a class="brand" href="#top"><span class="emoji">⏳</span> Execução Longa</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
     <a class="sec" href="#oque">O que é</a>
@@ -119,7 +119,7 @@
     <a class="sec" href="#roadmap">Roadmap</a>
     <span class="lang"><a class="on" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
-    <a class="btn" href="https://github.com/inematds/execucao-longa" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/execucao-longa" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -133,7 +133,7 @@
       <div class="cta">
         <a class="btn" href="#guia">Começar o guia</a>
         <a class="btn ghost" href="#usar">Como usar tudo</a>
-        <a class="btn ghost" href="https://github.com/inematds/execucao-longa" target="_blank" rel="noopener">Ver no GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/execucao-longa" target="_blank" rel="noopener">Ver no GitHub</a>
       </div>
     </div>
     <figure><img src="assets/banner.jpg" alt="Banner Execução Longa: agentes que trabalham horas e dias sem perder o rumo"></figure>
@@ -205,17 +205,17 @@
   <div class="card" style="margin-top:18px;border-color:var(--amb)"><h3>⚠️ Existem duas session-handoff: confira qual você tem</h3>
     <div class="grid g2" style="margin-top:10px">
       <div><p><b>Versão comum (só chat)</b>, a que circula em kits e repositórios de skills: mostra o resumo na conversa e não grava nada. Ao dar <code>/clear</code>, o resumo vai embora junto, a menos que você copie à mão, e o <code>/prime</code> não encontra o que ler.</p></div>
-      <div><p><b>Versão INEMA (grava em arquivo)</b>, do kit <a href="https://github.com/inematds/agente-claude-codex" target="_blank" rel="noopener">agente-claude-codex</a> (1.5.2), também no <a href="https://inematds.github.io/skillmanager3x/guia/" target="_blank" rel="noopener">skillmanager3x</a>, com <code>latest.md</code> como índice de abertos: mostra no chat <b>e</b> grava em <code>handoffs/</code>; cria a pasta se o projeto só tiver <code>CLAUDE.md</code>. Funciona no Claude Code (<code>~/.claude/skills</code>) e no Codex (<code>~/.agents/skills</code>), com o <code>/prime</code> como par.</p></div>
+      <div><p><b>Versão ARCKHÉ (grava em arquivo)</b>, do kit <a href="https://github.com/linnoff88-dev/agente-claude-codex" target="_blank" rel="noopener">agente-claude-codex</a> (1.5.2), também no <a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">skillmanager3x</a>, com <code>latest.md</code> como índice de abertos: mostra no chat <b>e</b> grava em <code>handoffs/</code>; cria a pasta se o projeto só tiver <code>CLAUDE.md</code>. Funciona no Claude Code (<code>~/.claude/skills</code>) e no Codex (<code>~/.agents/skills</code>), com o <code>/prime</code> como par.</p></div>
     </div>
     <pre><span class="c"># 0 = versão só chat; 1 ou mais = grava em handoffs/</span>
 <span class="k">grep</span> -c <span class="s">"handoffs/history"</span> ~/.claude/skills/session-handoff/SKILL.md
 
 <span class="c"># instalar ou trocar pela versão que grava (prévia primeiro, depois --apply)</span>
-<span class="k">git clone</span> <span class="s">https://github.com/inematds/agente-claude-codex</span> && <span class="k">cd</span> agente-claude-codex
+<span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/agente-claude-codex</span> && <span class="k">cd</span> agente-claude-codex
 scripts/sync-skills.sh install session-handoff --all
 scripts/sync-skills.sh install session-handoff --all --apply --replace
 scripts/sync-skills.sh install prime --all --apply --replace</pre>
-    <p class="mut" style="margin-top:8px">O <code>--replace</code> guarda a versão antiga em <code>~/.claude/skills-backup/</code> e <code>~/.agents/skills-backup/</code>. Guia do kit: <a href="https://inematds.github.io/agente-claude-codex/guia/#ferramentas" target="_blank" rel="noopener">agente-claude-codex/guia</a>.</p>
+    <p class="mut" style="margin-top:8px">O <code>--replace</code> guarda a versão antiga em <code>~/.claude/skills-backup/</code> e <code>~/.agents/skills-backup/</code>. Guia do kit: <a href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener">agente-claude-codex/guia</a>.</p>
   </div>
 </div></section>
 
@@ -227,7 +227,7 @@ scripts/sync-skills.sh install prime --all --apply --replace</pre>
     <div class="card"><h3>Codex CLI</h3><p>O <code>/goal</code> vive dentro do TUI (não aparece no <code>--help</code>).</p><pre><span class="c"># versão recente</span>
 <span class="k">codex</span> --version</pre></div>
     <div class="card"><h3>ou Claude Code</h3><p>Também tem <code>/goal</code>, além de <code>/loop</code>, background agents e workflows.</p><pre><span class="k">claude</span> --version</pre></div>
-    <div class="card"><h3>Os templates</h3><p>Clone este repositório para copiar os arquivos de estado e os prompts.</p><pre><span class="k">git clone</span> <span class="s">https://github.com/inematds/execucao-longa</span></pre></div>
+    <div class="card"><h3>Os templates</h3><p>Clone este repositório para copiar os arquivos de estado e os prompts.</p><pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/execucao-longa</span></pre></div>
   </div>
 </div></section>
 
@@ -330,13 +330,13 @@ scripts/sync-skills.sh install prime --all --apply --replace</pre>
 <section id="contexto"><div class="wrap">
   <span class="chip">Sessões longas · cuidados</span>
   <h2>Deterioração de contexto, cache e modo fila</h2>
-  <p class="sub">O <code>/goal</code> funciona, mas sessões com muitas compactações perdem o fio. Detalhes e fontes em <a href="https://github.com/inematds/execucao-longa/blob/main/docs/pesquisa-goal-contexto-fila-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-goal-contexto-fila-2026-10.md</a>.</p>
+  <p class="sub">O <code>/goal</code> funciona, mas sessões com muitas compactações perdem o fio. Detalhes e fontes em <a href="https://github.com/linnoff88-dev/execucao-longa/blob/main/docs/pesquisa-goal-contexto-fila-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-goal-contexto-fila-2026-10.md</a>.</p>
   <div class="grid g2">
     <div class="card"><h3>🧠 O /goal deteriora?</h3><p>Não é o <code>/goal</code>, é a compactação repetida. O objetivo sobrevive, mas se perde o "o que já está feito / o que falta": o agente repete "vou terminar e commitar", reabre trabalho e não converge (issue openai/codex #34095).</p></div>
     <div class="card"><h3>🛡️ Como evitar</h3><p>Faixas de contexto, antes do automático (~90–95%): <b>~50%</b> → anotar no <code>canal.md</code> fatos, aprendizados e armadilhas; <b>~70%</b> → atualizar o estado e rodar <code>/compact</code>; <b>~85% ou 3ª compactação</b> → <code>/session-handoff</code>, sessão nova e <code>/prime</code>. No Claude Code um hook mede a % e avisa o agente uma vez por faixa. Um goal por feature.</p></div>
     <div class="card"><h3>⏱️ Cache entre ciclos</h3><p>Se o orquestrador dorme entre ciclos, acorde antes do cache expirar: OpenAI 30 min (acordar a cada ~25), Claude 1 h (~55). Perder o cache custa 12,5x a 25x. Acordar só para manter o cache vale se houver trabalho nas próximas horas.</p></div>
     <div class="card"><h3>📋 Modo fila</h3><p>Backlog que cresce: o orquestrador pega a próxima tarefa, despacha numa sessão curta, confere e fecha. Para quando não há tarefa aberta (padrão do Symphony, da OpenAI, sobre o Linear). Comece com fila local em arquivos.</p></div>
-    <div class="card"><h3>🔎 Memória entre sessões</h3><p>O claude-mem funciona e serve para lembrar o que já foi feito num projeto, mas só cobre o Claude Code e guarda resumos, não o que foi dito. Para buscar palavra por palavra em tudo (Codex e Claude), use <code>recall "termo"</code> (índice SQLite FTS5, F8). A faxina com backup (F9) zerou a fila antiga e fechou as sessões presas. Análise em <a href="https://github.com/inematds/execucao-longa/blob/main/docs/pesquisa-memoria-claude-mem-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-memoria-claude-mem-2026-10.md</a>.</p></div>
+    <div class="card"><h3>🔎 Memória entre sessões</h3><p>O claude-mem funciona e serve para lembrar o que já foi feito num projeto, mas só cobre o Claude Code e guarda resumos, não o que foi dito. Para buscar palavra por palavra em tudo (Codex e Claude), use <code>recall "termo"</code> (índice SQLite FTS5, F8). A faxina com backup (F9) zerou a fila antiga e fechou as sessões presas. Análise em <a href="https://github.com/linnoff88-dev/execucao-longa/blob/main/docs/pesquisa-memoria-claude-mem-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-memoria-claude-mem-2026-10.md</a>.</p></div>
   </div>
   <div class="card" style="margin-top:18px"><h3>Regras do modo fila</h3>
     <ul style="margin:8px 0 0;padding-left:20px;line-height:1.7">
@@ -351,7 +351,7 @@ scripts/sync-skills.sh install prime --all --apply --replace</pre>
 <section id="novidades"><div class="wrap">
   <span class="chip">Pesquisa · jul–out/2026</span>
   <h2>O que mudou e o que é mito</h2>
-  <p class="sub">Resumo da pesquisa com fontes em <a href="https://github.com/inematds/execucao-longa/blob/main/docs/pesquisa-web-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-web-2026-10.md</a>.</p>
+  <p class="sub">Resumo da pesquisa com fontes em <a href="https://github.com/linnoff88-dev/execucao-longa/blob/main/docs/pesquisa-web-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-web-2026-10.md</a>.</p>
   <div class="grid g2">
     <div class="card"><h3>✅ Confirmado</h3><p><code>/goal</code>, <code>/compact</code>, <code>/resume</code> e <code>/fork</code> existem no Codex (docs oficiais). Goals retomam após limite de uso (20/07) e após reinício do daemon (17/09). O Claude Code tem <code>/goal</code> desde mai/2026, com avaliador após cada turno.</p></div>
     <div class="card"><h3>🆕 Novos modelos</h3><p>GPT-6 Astra (03/09) mantém notas entre janelas de contexto. Claude Opus 5.5 (22/09) tem 1M de contexto e leitura de cache a US$0,20/MTok.</p></div>
@@ -373,7 +373,7 @@ scripts/sync-skills.sh install prime --all --apply --replace</pre>
 <section id="roadmap"><div class="wrap">
   <span class="chip">Roadmap</span>
   <h2>Fases do plano</h2>
-  <p class="sub">Detalhes em <a href="https://github.com/inematds/execucao-longa/blob/main/docs/PLANO-EXECUCAO-LONGA.md" target="_blank" rel="noopener">docs/PLANO-EXECUCAO-LONGA.md</a>.</p>
+  <p class="sub">Detalhes em <a href="https://github.com/linnoff88-dev/execucao-longa/blob/main/docs/PLANO-EXECUCAO-LONGA.md" target="_blank" rel="noopener">docs/PLANO-EXECUCAO-LONGA.md</a>.</p>
   <div class="phase"><div class="tag">F0 ✓</div><div class="d"><strong>Documentação e templates</strong><span>Material de origem, pesquisa, plano e templates publicados.</span></div></div>
   <div class="phase"><div class="tag">F1 ✓</div><div class="d"><strong>Piloto</strong><span>Execução longa real (medir-sessao): goal nível 3, 14 testes congelados, loop headless — concluída no 1º ciclo, em 3 min, e conferida à parte.</span></div></div>
   <div class="phase"><div class="tag">F2 ✓</div><div class="d"><strong>Medição</strong><span>tools/medir-sessao.py: lê 1,8 GB em ~9 s; bate com o oráculo em 2 sessões grandes e numa terceira nunca vista.</span></div></div>
@@ -388,12 +388,12 @@ scripts/sync-skills.sh install prime --all --apply --replace</pre>
 
 <section id="relacionados"><div class="wrap">
   <span class="chip">Relacionados</span>
-  <h2>Outros projetos do INEMA sobre o tema</h2>
+  <h2>Outros projetos do ARCKHÉ sobre o tema</h2>
   <div class="grid g3" style="margin-top:20px">
-    <a class="card" href="https://inematds.github.io/skillmanager3x/guia/" target="_blank" rel="noopener"><h3>🗂️ skillmanager3x</h3><p>As skills session-handoff e prime que este hook aciona: gravam e retomam o handoff.</p></a>
-    <a class="card" href="https://inematds.github.io/agente-claude-codex/guia/" target="_blank" rel="noopener"><h3>🧠 agente-claude-codex</h3><p>Núcleo portátil e handoff entre sessões e agentes.</p></a>
-    <a class="card" href="https://inematds.github.io/claude-session-kit/guia/" target="_blank" rel="noopener"><h3>🧰 claude-session-kit</h3><p>Statusline, checkpoints e handoff antes do /clear.</p></a>
-    <a class="card" href="https://inematds.github.io/loop-r/guia/" target="_blank" rel="noopener"><h3>🔁 loop-r</h3><p>Loops autoaperfeiçoáveis com evidência e rollback.</p></a>
+    <a class="card" href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener"><h3>🗂️ skillmanager3x</h3><p>As skills session-handoff e prime que este hook aciona: gravam e retomam o handoff.</p></a>
+    <a class="card" href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener"><h3>🧠 agente-claude-codex</h3><p>Núcleo portátil e handoff entre sessões e agentes.</p></a>
+    <a class="card" href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener"><h3>🧰 claude-session-kit</h3><p>Statusline, checkpoints e handoff antes do /clear.</p></a>
+    <a class="card" href="https://linnoff88-dev.github.io/ target="_blank" rel="noopener"><h3>🔁 loop-r</h3><p>Loops autoaperfeiçoáveis com evidência e rollback.</p></a>
   </div>
 </div></section>
 
@@ -401,8 +401,8 @@ scripts/sync-skills.sh install prime --all --apply --replace</pre>
   <div class="wrap">
     <div class="pill">Codex /goal</div><div class="pill">Claude Code</div><div class="pill">Markdown</div>
     <p style="margin-top:18px">Execução Longa · pesquisa de 01/10/2026 ·
-      <a href="https://github.com/inematds/execucao-longa">inematds/execucao-longa</a> ·
-      <a href="https://inema.club">INEMA.CLUB</a></p>
+      <a href="https://github.com/linnoff88-dev/execucao-longa">linnoff88-dev/execucao-longa</a> ·
+      <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>
 

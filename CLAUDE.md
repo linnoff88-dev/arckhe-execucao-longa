@@ -1,6 +1,6 @@
 # CLAUDE.md — execucao-longa
 
-Repo de documentação/plano sobre execuções longas de agentes. Conta GitHub: `inematds` (autor `inematds <inematds@gmail.com>`).
+Repo de documentação/plano sobre execuções longas de agentes. Conta GitHub: `linnoff88-dev` (autor `linnoff88-dev <linnoff88-dev@gmail.com>`).
 
 - Plano vivo: `docs/PLANO-EXECUCAO-LONGA.md`. Pesquisas datadas em `docs/pesquisa-*-AAAA-MM.md` (não reescrever as antigas; criar nova).
 - Material original em `docs/origem/` — não editar.

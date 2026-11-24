@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Trava de cota compartilhada (17/11/2026): consulta, sem chamar modelo, se a assinatura está
 sem cota. Mesma tabela `pools` do EngineBridge e do ia_motor.py dos crons
-(~/.local/state/enginebridge/state.sqlite; INEMA_COTA_DB muda o caminho). Quem grava a trava é o
+(~/.local/state/enginebridge/state.sqlite; ARCKHÉ_COTA_DB muda o caminho). Quem grava a trava é o
 ia_motor.py/openpcbotv3 ao receber a recusa estruturada; aqui só se respeita.
 
 uso: cota.py claude|codex   → sai 0 se livre; 75 e imprime "sem cota até DD/MM HH:MM" se travada.
@@ -22,7 +22,7 @@ def pool(motor):
 
 def travada(motor, agora=None):
     """None se livre; texto do motivo se travada."""
-    p = Path(os.environ.get('INEMA_COTA_DB', Path.home() / '.local/state/enginebridge/state.sqlite')).expanduser()
+    p = Path(os.environ.get('ARCKHÉ_COTA_DB', Path.home() / '.local/state/enginebridge/state.sqlite')).expanduser()
     if not p.exists():
         return None
     try:

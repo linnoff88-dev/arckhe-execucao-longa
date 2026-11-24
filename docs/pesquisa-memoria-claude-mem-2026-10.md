@@ -8,7 +8,7 @@ Verificação feita em 01/10/2026 nesta máquina, **só leitura**: nada foi alte
 - O worker está de pé (`localhost:37700/api/health` → `status: ok`), com captura ao vivo: as observações desta própria sessão apareceram no banco em minutos.
 - A busca responde: `api/search?query=loop-longrun` devolveu os registros do dia.
 - O servidor MCP (`scripts/mcp-server.cjs`) responde a `initialize` e `tools/list` quando testado à parte. A falha "Connection closed" no início da sessão foi passageira.
-- Volume: 61.890 observações, 18.746 resumos de sessão e 21.893 prompts, de maio a outubro/2026, em vários projetos (mkivideos, wifi, inemaccbot, inemapro-mono…). Esse histórico sobreviveu à limpeza de 30 dias do Claude Code.
+- Volume: 61.890 observações, 18.746 resumos de sessão e 21.893 prompts, de maio a outubro/2026, em vários projetos (mkivideos, wifi, ARCKHÉccbot, ARCKHÉpro-mono…). Esse histórico sobreviveu à limpeza de 30 dias do Claude Code.
 
 **Problemas**
 | Achado | Número | Efeito |
@@ -47,7 +47,7 @@ Verificação feita em 01/10/2026 nesta máquina, **só leitura**: nada foi alte
 
 - **F9 aplicada em 01/10/2026** com `tools/faxina-claude-mem.py --aplicar`, depois de testada numa cópia do banco:
   - backup consistente antes (`~/.claude-mem/backups/claude-mem-20261001-204458-pre-faxina.db`, 657 MB, `quick_check` ok);
-  - **7.904 pendências** com mais de 30 dias removidas e **3.860 sessões** presas marcadas como concluídas. Eram o mesmo conjunto: ~3.850 sessões de lotes automáticos de julho (`yt-pub-lives*`, `inemaclubpromover`, `mkivideos`) que nunca foram resumidas. **Não foram reprocessadas** (custaria ~120 MB de texto pelo Haiku, para memória de baixo valor);
+  - **7.904 pendências** com mais de 30 dias removidas e **3.860 sessões** presas marcadas como concluídas. Eram o mesmo conjunto: ~3.850 sessões de lotes automáticos de julho (`yt-pub-lives*`, `ARCKHÉclubpromover`, `mkivideos`) que nunca foram resumidas. **Não foram reprocessadas** (custaria ~120 MB de texto pelo Haiku, para memória de baixo valor);
   - 132 logs comprimidos: de 640 MB para 129 MB;
   - aviso `CAPTURE_BROKEN` (maio) movido para `backups/`;
   - depois: integridade ok, 61.910 observações intactas, busca respondendo e captura funcionando (a própria faxina virou observação).

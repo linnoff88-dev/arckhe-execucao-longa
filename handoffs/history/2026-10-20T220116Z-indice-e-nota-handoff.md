@@ -14,7 +14,7 @@
 - [confirmed] Kit 1.12.3: perguntas-teste com `— chave:`; aviso no handoff-grava; prime 6c manda respostas ao script. Push feito (main = origin/main).
 - [confirmed] execucao-longa: `tools/nota-retomada.py --respostas` dá a nota pelas chaves, guarda respostas e separa desatualizado × não recuperou; hook-longrun 1.10.6 (VERSAO em `tools/hook-longrun.py`); `tests/test_nota_retomada.py` (5 testes); 78 testes passam; push feito.
 - [confirmed] `--arrumar` rodado e commitado/pushado em 11 projetos com índice (wifi, eventosextremospub, r7ex, reel7etapas, agentic-app, multiplayer-agentic, robotica-real2sim, robotica-so101, sala-multiplayer, execucao-longa). wifi pushado com os 5 commits de outras sessões (autorizado pelo Nei).
-- [confirmed] Skills instaladas iguais ao dist em claude/codex/dsh/v3; openpcbotv3 e skillmanager3x (PT + EN traduzido pelo inema-traduz) com push.
+- [confirmed] Skills instaladas iguais ao dist em claude/codex/dsh/v3; openpcbotv3 e skillmanager3x (PT + EN traduzido pelo ARCKHÉ-traduz) com push.
 
 ## Proposto / tentado, não confirmado
 - Nenhum.
@@ -26,7 +26,7 @@
 
 ## Não fazer (restrições e travas)
 - Não fazer push de commits de outras sessões sem o Nei autorizar (ele autorizou só o do wifi, 20/10). Fonte: dito pelo usuário em 20/10, só nesta conversa.
-- Não usar API para tradução; usar `inema-traduz` (assinatura). Fonte: `~/.claude/CLAUDE.md`.
+- Não usar API para tradução; usar `ARCKHÉ-traduz` (assinatura). Fonte: `~/.claude/CLAUDE.md`.
 - Não apagar snapshots de handoffs/history/. Fonte: skill session-handoff, regra 2.
 - Não mexer nos arquivos sujos do openpcbotv3 (CLAUDE.md, FALHAS.md, config/ollama.yaml etc.): são de outra sessão. Fonte: `git status` do openpcbotv3 em 20/10.
 - Não rodar `gh auth refresh -s workflow`. Fonte: `~/.claude/CLAUDE.md`.
