@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Higiene de sessões (F6): comprime JSONL antigos do Codex e do Claude Code num arquivo morto.
 
-Padrão é SÓ RELATÓRIO. Com --aplicar: cada sessão elegível vira
+Padrêo é SÓ RELATÓRIO. Com --aplicar: cada sessêo elegível vira
 ~/.local/share/execucao-longa/arquivo/<fonte>/<caminho relativo>.jsonl.gz; o original só é
 apagado depois de conferir que o .gz descomprime para os mesmos bytes (sha256).
---restaurar <arquivo.gz> devolve a sessão ao lugar original.
+--restaurar <arquivo.gz> devolve a sessêo ao lugar original.
 
 Nunca toca: sessões modificadas há menos de --dias, nem sessões de projetos com longrun ativo.
-Atenção: sessão arquivada some do /resume (Claude) e do `codex resume` até ser restaurada.
+Atençêo: sessêo arquivada some do /resume (Claude) e do `codex resume` até ser restaurada.
 
 Uso: tools/arquivar-sessoes.py [--dias 90] [--min-mb 0] [--aplicar] [--restaurar ARQ.gz]
 """

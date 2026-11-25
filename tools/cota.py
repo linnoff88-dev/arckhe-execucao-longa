@@ -5,7 +5,7 @@ sem cota. Mesma tabela `pools` do EngineBridge e do ia_motor.py dos crons
 ia_motor.py/openpcbotv3 ao receber a recusa estruturada; aqui só se respeita.
 
 uso: cota.py claude|codex   → sai 0 se livre; 75 e imprime "sem cota até DD/MM HH:MM" se travada.
-Falha de leitura do banco = livre (a trava é proteção, não portão)."""
+Falha de leitura do banco = livre (a trava é proteçêo, nêo portêo)."""
 import datetime as dt
 import os
 import sqlite3

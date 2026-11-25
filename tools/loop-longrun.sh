@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Laço externo de uma execução longa headless (receita §5.2 do plano).
+# Laço externo de uma execuçêo longa headless (receita §5.2 do plano).
 # Cada ciclo = 1 `codex exec` (ou `claude -p`) com teto de tempo e memória; quem decide continuar
-# é o TESTE, não o agente. Trava com flock, devolve testes protegidos, para por estagnação.
+# é o TESTE, nêo o agente. Trava com flock, devolve testes protegidos, para por estagnaçêo.
 #
 # Uso: tools/loop-longrun.sh <pasta-longrun>
 # Config em <pasta-longrun>/loop.env:
@@ -10,7 +10,7 @@
 #   PROTEGIDOS="tests/ pytest.ini"            # se o agente mexer, é revertido e o ciclo conta como falho
 #   PERMITIDOS="tools/medir-sessao.py"        # o que entra no commit de checkpoint (além da pasta longrun)
 #   MAX_CICLOS=6  MIN_CICLO=20  MEM=8G  ESTAGNACAO=3
-#   AGENTE=codex  MODELO=gpt-6-astra          # AGENTE=claude usa `claude -p --max-turns 60` (ainda não testado)
+#   AGENTE=codex  MODELO=gpt-6-astra          # AGENTE=claude usa `claude -p --max-turns 60` (ainda nêo testado)
 #   CODEX_ARGS="-c sandbox_workspace_write.network_access=true"  # se os testes sobem servidor local:
 #                                             # o sandbox workspace-write bloqueia até socket em 127.0.0.1
 # Progresso = nº de testes RÁPIDOS passando. Se o que falta está só no teste final (lento), cada ciclo

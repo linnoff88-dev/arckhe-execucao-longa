@@ -1,22 +1,22 @@
-# Prompt Cache, Compactação e Contexto em Sessões Longas
+# Prompt Cache, Compactaçêo e Contexto em Sessões Longas
 
-## São três mecanismos diferentes
+## Sêo três mecanismos diferentes
 
-Sessão persistente, compactação e prompt caching não são a mesma coisa.
+Sessêo persistente, compactaçêo e prompt caching nêo sêo a mesma coisa.
 
-### 1. Sessão persistente
+### 1. Sessêo persistente
 
 Mantém continuidade lógica do trabalho.
 
 Permite que o agente continue operando dentro do mesmo objetivo, reutilizando o histórico e o estado disponível.
 
-### 2. Compactação
+### 2. Compactaçêo
 
 Reduz o peso do histórico antigo.
 
-Em vez de manter cada turno integralmente no contexto ativo, partes anteriores podem ser substituídas por uma representação condensada.
+Em vez de manter cada turno integralmente no contexto ativo, partes anteriores podem ser substituídas por uma representaçêo condensada.
 
-A compactação tenta preservar:
+A compactaçêo tenta preservar:
 
 - decisões;
 - requisitos;
@@ -34,22 +34,22 @@ Isso pode reduzir:
 
 - custo;
 - latência;
-- computação necessária.
+- computaçêo necessária.
 
 ## Importante
 
-Um arquivo JSONL com 1,4 GB não significa que 1,4 GB são enviados ao modelo a cada turno.
+Um arquivo JSONL com 1,4 GB nêo significa que 1,4 GB sêo enviados ao modelo a cada turno.
 
 O fluxo conceitual é:
 
 **JSONL completo**
 → histórico físico
 
-**Sessão**
+**Sessêo**
 → continuidade lógica
 
-**Compactação**
-→ representação resumida de partes antigas
+**Compactaçêo**
+→ representaçêo resumida de partes antigas
 
 **Prompt cache**
 → reaproveitamento de prefixos já processados
@@ -61,31 +61,31 @@ O fluxo conceitual é:
 
 Uma mensagem pequena pode gerar uma nova inferência e reutilizar partes do prefixo cacheável.
 
-Mas não é correto pensar simplesmente em:
+Mas nêo é correto pensar simplesmente em:
 
-> "manter toda a sessão carregada na GPU"
+> "manter toda a sessêo carregada na GPU"
 
 A melhor forma de entender é:
 
 > determinadas partes reutilizáveis do contexto podem continuar disponíveis para reaproveitamento por algum período.
 
-## Compactação x cache
+## Compactaçêo x cache
 
-Existe uma relação interessante:
+Existe uma relaçêo interessante:
 
-- antes da compactação, um prefixo grande pode ter alto reaproveitamento;
-- depois da compactação, o prefixo muda;
+- antes da compactaçêo, um prefixo grande pode ter alto reaproveitamento;
+- depois da compactaçêo, o prefixo muda;
 - isso pode reduzir temporariamente o cache hit;
-- em compensação, o contexto total pode ficar muito menor.
+- em compensaçêo, o contexto total pode ficar muito menor.
 
-Portanto, o objetivo não é:
+Portanto, o objetivo nêo é:
 
 - nunca compactar;
 - nem compactar o máximo possível.
 
 O objetivo é encontrar o equilíbrio entre:
 
-**CONTEXTO ÚTIL × CACHE × COMPACTAÇÃO × CUSTO × QUALIDADE**
+**CONTEXTO ÚTIL × CACHE × COMPACTAÇêO × CUSTO × QUALIDADE**
 
 ## Métricas interessantes
 
@@ -102,7 +102,7 @@ Para estudar sessões longas, acompanhar:
 - custo por turno;
 - erros;
 - retrabalho;
-- recuperação de informações antigas;
+- recuperaçêo de informações antigas;
 - qualidade dos resultados.
 
 ### Cache Ratio
@@ -111,7 +111,7 @@ Uma métrica simples:
 
 `cached_tokens / input_tokens`
 
-Isso permite observar a eficiência real do cache ao longo da sessão.
+Isso permite observar a eficiência real do cache ao longo da sessêo.
 
 ## Nova forma de pensar o agente
 
@@ -121,4 +121,4 @@ Em vez de:
 
 pensar como:
 
-**OBJETIVO → ESTADO → EXECUÇÃO → FERRAMENTAS → TESTE → COMPACTAÇÃO → CONTINUIDADE**
+**OBJETIVO → ESTADO → EXECUÇêO → FERRAMENTAS → TESTE → COMPACTAÇêO → CONTINUIDADE**

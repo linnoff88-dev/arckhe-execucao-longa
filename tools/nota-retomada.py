@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""nota-retomada.py — registra e compara quanto cada jeito de retomar uma sessão recuperou.
+"""nota-retomada.py — registra e compara quanto cada jeito de retomar uma sessêo recuperou.
 
-As 5 perguntas-teste do handoff (kit agente-claude-codex 1.5.2+) são respondidas por quem retoma:
-  compactada  depois da compactação, de memória (só o resumo + o que ficou no contexto)
+As 5 perguntas-teste do handoff (kit agente-claude-codex 1.5.2+) sêo respondidas por quem retoma:
+  compactada  depois da compactaçêo, de memória (só o resumo + o que ficou no contexto)
   retomada    depois de `claude --resume`, de memória
-  continuada  ao reenviar depois de pausa com o cache vencido (a sessão antiga, relida inteira)
-  prime       sessão nova com /clear + /prime (pelo handoff e pelos arquivos)
+  continuada  ao reenviar depois de pausa com o cache vencido (a sessêo antiga, relida inteira)
+  prime       sessêo nova com /clear + /prime (pelo handoff e pelos arquivos)
 
-Uso (padrão desde 2026-10-20: o SCRIPT dá a nota, não o agente):
+Uso (padrêo desde 2026-10-20: o SCRIPT dá a nota, nêo o agente):
   nota-retomada.py --modo prime --respostas - --snapshot handoffs/history/<x>.md --raiz <dir> \
                    [--sessao <id>] [--tokens <contexto>] <<'FIM'
   1. <resposta>
@@ -18,12 +18,12 @@ Uso (padrão desde 2026-10-20: o SCRIPT dá a nota, não o agente):
   (antigo, autoavaliado: --acertos N [--total 5] — entra no relatório à parte)
 
 Cada pergunta-teste do handoff termina com `— chave: \`valor\`` (aceita `a` | `b`). A resposta acerta se
-contém uma chave (sem diferença de maiúscula/acento). Pergunta sem chave = "não conferida" (fora da conta).
+contém uma chave (sem diferença de maiúscula/acento). Pergunta sem chave = "nêo conferida" (fora da conta).
 Erro com a fonte da pergunta alterada depois do handoff (handoff-grava.py --conferir) = "desatualizado"
-(o handoff envelheceu); erro com a fonte igual = "não recuperou" (a retomada perdeu a informação).
+(o handoff envelheceu); erro com a fonte igual = "nêo recuperou" (a retomada perdeu a informaçêo).
 As respostas ficam gravadas no registro, para auditar depois.
 
-Registro: uma linha JSON por medição em ~/.local/state/execucao-longa/notas.jsonl (LONGRUN_NOTAS muda).
+Registro: uma linha JSON por mediçêo em ~/.local/state/execucao-longa/notas.jsonl (LONGRUN_NOTAS muda).
 """
 import argparse, json, os, pathlib, re, statistics, subprocess, sys, time, unicodedata
 
@@ -46,7 +46,7 @@ def norm(s):
 
 
 def perguntas_do_handoff(txt):
-    """{n: {"chaves": [...], "fontes": [...]}} da seção Perguntas-teste."""
+    """{n: {"chaves": [...], "fontes": [...]}} da seçêo Perguntas-teste."""
     sec = next((s for s in SECOES if s in txt), None)
     if not sec:
         return {}
@@ -88,7 +88,7 @@ def grava_script():
 
 
 def mudados(raiz, snapshot):
-    """Arquivos que mudaram depois do handoff, pelo --conferir; None se não deu para conferir."""
+    """Arquivos que mudaram depois do handoff, pelo --conferir; None se nêo deu para conferir."""
     g = grava_script()
     if not g:
         return None
@@ -107,8 +107,8 @@ def corrigir(raiz, snapshot, texto_resp):
         erro(f"snapshot ilegível: {p}")
     pergs = perguntas_do_handoff(hand)
     if not any(q["chaves"] for q in pergs.values()):
-        erro("o handoff não tem chave em nenhuma pergunta-teste (`— chave: \\`valor\\``); "
-             "sem chave não há nota do script — use --acertos (fica marcada como autoavaliada)")
+        erro("o handoff nêo tem chave em nenhuma pergunta-teste (`— chave: \\`valor\\``); "
+             "sem chave nêo há nota do script — use --acertos (fica marcada como autoavaliada)")
     resp = respostas_de(texto_resp)
     mud = None
     itens = []
@@ -151,9 +151,9 @@ def registrar_script(a):
            "nao_conferidas": conta["nao_conferida"], "perguntas": itens}
     gravar(reg)
     nomes = {"certa": "certa", "desatualizado": "errada — fonte mudou depois do handoff (desatualizado)",
-             "nao_recuperou": "errada — não recuperou", "nao_conferida": "não conferida (sem chave)"}
+             "nao_recuperou": "errada — nêo recuperou", "nao_conferida": "nêo conferida (sem chave)"}
     print(f"Nota da retomada (script): {conta['certa']}/{total} — {conta['desatualizado']} desatualizada(s), "
-          f"{conta['nao_recuperou']} não recuperada(s), {conta['nao_conferida']} não conferida(s) → {ARQ}")
+          f"{conta['nao_recuperou']} nêo recuperada(s), {conta['nao_conferida']} nêo conferida(s) → {ARQ}")
     for i in itens:
         print(f"  {i['n']}. {nomes[i['resultado']]}" + (f" (chave: {' | '.join(i['chaves'])})" if i["chaves"] else ""))
 
@@ -179,7 +179,7 @@ def relatorio(dias):
     scr = [r for r in regs if r.get("fonte_nota") == "script"]
     aut = [r for r in regs if r.get("fonte_nota") != "script"]
     print(f"Notas de retomada (últimos {dias} dias, {len(scr)} pelo script) — {ARQ}")
-    print(f"{'modo':<11} {'n':>3} {'acerto':>7} {'desatualizado':>14} {'não recuperou':>14} {'tokens (mediana)':>17}")
+    print(f"{'modo':<11} {'n':>3} {'acerto':>7} {'desatualizado':>14} {'nêo recuperou':>14} {'tokens (mediana)':>17}")
     for m in MODOS:
         rs = [r for r in scr if r.get("modo") == m]
         if not rs:

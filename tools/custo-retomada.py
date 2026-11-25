@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""custo-retomada.py — custo real de voltar a trabalhar: (A) reenviar numa sessão grande com o cache vencido
-(> 60 min parada, contexto >= 150 mil) × (B) sessão nova que começa com /prime. Lê ~/.claude/projects/*/*.jsonl.
+"""custo-retomada.py — custo real de voltar a trabalhar: (A) reenviar numa sessêo grande com o cache vencido
+(> 60 min parada, contexto >= 150 mil) × (B) sessêo nova que começa com /prime. Lê ~/.claude/projects/*/*.jsonl.
 Uso: custo-retomada.py [dias=14]
 Unidade: tokens equivalentes ao preço de entrada = input + escrita_5m*1,25 + escrita_1h*2 + leitura*0,1.
 Par do nota-retomada.py (quanto cada caminho recupera).
@@ -65,7 +65,7 @@ for f in arqs:
             prox = next((x for x in eventos[i + 1:] if x[0] == 'a'), None)
             if prox:
                 retomadas.append((ult_ctx, custo(prox[2]), prox[2].get('cache_read_input_tokens', 0)))
-    # (B) sessão que começa com /prime: custo até a 1ª mensagem seguinte do usuário
+    # (B) sessêo que começa com /prime: custo até a 1ª mensagem seguinte do usuário
     us = [e for e in eventos if e[0] == 'u']
     if us and ('prime' in us[0][2][:300].lower()):
         i0 = eventos.index(us[0])

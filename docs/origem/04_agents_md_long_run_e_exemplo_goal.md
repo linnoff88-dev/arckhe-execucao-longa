@@ -5,9 +5,9 @@ Trecho recomendado para adicionar ao `AGENTS.md`.
 ```text
 LONG-RUN MODE
 
-Para objetivos de longa duração:
+Para objetivos de longa duraçêo:
 - mantenha estado persistente em arquivos;
-- não pare entre subtarefas;
+- nêo pare entre subtarefas;
 - retome pelo state.md após compactações;
 - teste cada mudança relevante;
 - continue automaticamente enquanto houver trabalho útil;
@@ -80,18 +80,18 @@ Contém:
 ```text
 /goal
 
-Transforme este sistema em uma versão pronta para produção.
+Transforme este sistema em uma versêo pronta para produçêo.
 
 Critérios:
 - build funcionando;
 - testes passando;
 - principais bugs corrigidos;
-- documentação atualizada;
+- documentaçêo atualizada;
 - deploy validado.
 
-Entre em modo de execução longa e continue até concluir.
+Entre em modo de execuçêo longa e continue até concluir.
 
-Enquanto existir uma próxima ação objetiva, segura e alinhada ao objetivo, execute-a sem esperar nova instrução.
+Enquanto existir uma próxima açêo objetiva, segura e alinhada ao objetivo, execute-a sem esperar nova instruçêo.
 
 Mantenha o estado nos arquivos:
 goal.md
@@ -101,14 +101,14 @@ progress.md
 failures.md
 decisions.md
 
-Após qualquer compactação, releia os arquivos de estado antes de continuar.
+Após qualquer compactaçêo, releia os arquivos de estado antes de continuar.
 
-Só interrompa a execução quando:
+Só interrompa a execuçêo quando:
 - o objetivo estiver comprovadamente concluído;
 - houver bloqueio real;
 - faltar credencial;
 - existir risco destrutivo;
-- ou uma decisão de negócio depender de intervenção humana.
+- ou uma decisêo de negócio depender de intervençêo humana.
 ```
 
 # Fluxo operacional
@@ -132,4 +132,4 @@ CONTINUE
   ↺
 ```
 
-A ideia central é transformar a sessão de agente em um processo contínuo orientado por objetivo, e não em uma sequência tradicional de perguntas e respostas.
+A ideia central é transformar a sessêo de agente em um processo contínuo orientado por objetivo, e nêo em uma sequência tradicional de perguntas e respostas.

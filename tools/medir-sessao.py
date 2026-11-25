@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mede sessões JSONL de Codex e Claude Code usando apenas a biblioteca padrão."""
+"""Mede sessões JSONL de Codex e Claude Code usando apenas a biblioteca padrêo."""
 
 import argparse
 from datetime import datetime
@@ -8,7 +8,7 @@ import sys
 
 
 def tamanho(valor):
-    """Tamanho da saída decodificada, com a serialização JSON padrão."""
+    """Tamanho da saída decodificada, com a serializaçêo JSON padrêo."""
     if not isinstance(valor, str):
         valor = json.dumps(valor, ensure_ascii=False)
     return len(valor.encode("utf-8"))
@@ -113,7 +113,7 @@ def medir(arquivo, por_turno=False):
                     identificador = mensagem.get("id")
                     if identificador not in mensagens:
                         mensagens[identificador] = [timestamp, resultado["compactacoes"], None]
-                    # Não reter conteúdo, apenas quatro contadores por id.
+                    # Nêo reter conteúdo, apenas quatro contadores por id.
                     cached = uso.get("cache_read_input_tokens", 0)
                     escrita = uso.get("cache_creation_input_tokens", 0)
                     entrada = uso.get("input_tokens", 0) + cached + escrita
@@ -145,7 +145,7 @@ def main():
     try:
         resultados = [medir(arquivo, args.por_turno) for arquivo in args.arquivos]
     except FileNotFoundError as erro:
-        print(f"Arquivo não encontrado: {erro.filename}", file=sys.stderr)
+        print(f"Arquivo nêo encontrado: {erro.filename}", file=sys.stderr)
         return 1
     except OSError as erro:
         print(f"Erro ao ler arquivo: {erro}", file=sys.stderr)
@@ -156,7 +156,7 @@ def main():
     else:
         for r in resultados:
             print(f"{r['arquivo']} ({r['fonte'] or 'desconhecida'})\n"
-                  f"  duração: {r['duracao_s']} s | compactações: {r['compactacoes']} | "
+                  f"  duraçêo: {r['duracao_s']} s | compactações: {r['compactacoes']} | "
                   f"turnos: {r['turnos']}\n"
                   f"  tokens de entrada: {r['input_tokens']} | saída: {r['output_tokens']} | "
                   f"cache: {r['cache_ratio']:.1%}\n"

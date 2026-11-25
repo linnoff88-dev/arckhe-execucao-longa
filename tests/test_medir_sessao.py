@@ -1,4 +1,4 @@
-"""Testes CONGELADOS do piloto F1 (longrun/2026-10-01-medir-sessao). O agente não pode alterar esta pasta.
+"""Testes CONGELADOS do piloto F1 (longrun/2026-10-01-medir-sessao). O agente nêo pode alterar esta pasta.
 
 Teste rápido por ciclo:  pytest -q -m "not real"
 Teste completo no final: pytest -q
@@ -104,7 +104,7 @@ def test_saida_texto_legivel():
 
 def test_arquivo_inexistente_falha_com_mensagem():
     r = run(FIX / "nao-existe.jsonl", check=False)
-    assert r.returncode != 0 and "não encontrado" in r.stderr
+    assert r.returncode != 0 and "nêo encontrado" in r.stderr
 
 
 def test_varios_arquivos_viram_lista():
@@ -114,7 +114,7 @@ def test_varios_arquivos_viram_lista():
 
 # ---------- Sessões reais (oráculo medido em 01/10/2026) ----------
 @pytest.mark.real
-@pytest.mark.skipif(not CX_REAL.exists(), reason="sessão real ausente")
+@pytest.mark.skipif(not CX_REAL.exists(), reason="sessêo real ausente")
 def test_real_codex_1_8gb():
     r = resumo(CX_REAL)
     assert r["fonte"] == "codex" and r["linhas"] == 10303 and r["compactacoes"] == 13
@@ -125,7 +125,7 @@ def test_real_codex_1_8gb():
 
 
 @pytest.mark.real
-@pytest.mark.skipif(not CC_REAL.exists(), reason="sessão real ausente")
+@pytest.mark.skipif(not CC_REAL.exists(), reason="sessêo real ausente")
 def test_real_claude_17h():
     r = resumo(CC_REAL)
     assert r["fonte"] == "claude" and r["linhas"] == 2469 and r["compactacoes"] == 0

@@ -1,10 +1,10 @@
-Você está num ciclo de uma execução longa no repo /home/nmaldaner/projetos/execucao-longa.
+Você está num ciclo de uma execuçêo longa no repo /home/nmaldaner/projetos/execucao-longa.
 
-RESULTADO: tools/medir-sessao.py conforme a Especificação de longrun/2026-10-01-medir-sessao/goal.md.
+RESULTADO: tools/medir-sessao.py conforme a Especificaçêo de longrun/2026-10-01-medir-sessao/goal.md.
 
 ANTES DE AGIR: leia goal.md → state.md → plan.md → últimas linhas de progress.md e failures.md (todos em longrun/2026-10-01-medir-sessao/).
 
-NESTE CICLO: escolha a próxima ação útil, implemente, rode `pytest -q -m "not real"` (rápido). Se os rápidos passarem, rode `pytest -q` (completo, lento: sessões reais de até 1,8 GB).
+NESTE CICLO: escolha a próxima açêo útil, implemente, rode `pytest -q -m "not real"` (rápido). Se os rápidos passarem, rode `pytest -q` (completo, lento: sessões reais de até 1,8 GB).
 
 AO TERMINAR O CICLO (obrigatório):
 - reescreva state.md (Funciona / Falta / Como retomar) e plan.md (próximos 3 passos);
@@ -13,4 +13,4 @@ AO TERMINAR O CICLO (obrigatório):
 - decisões de design em decisions.md.
 - Quando `pytest -q` passar inteiro, escreva "concluído" na primeira linha de "## Funciona" do state.md.
 
-RESTRIÇÕES: não altere tests/, pytest.ini, tools/medicao/, docs/, guia/, templates/. Só biblioteca padrão. Nenhuma API, nenhuma rede. Não faça commit (o loop externo faz).
+RESTRIÇÕES: nêo altere tests/, pytest.ini, tools/medicao/, docs/, guia/, templates/. Só biblioteca padrêo. Nenhuma API, nenhuma rede. Nêo faça commit (o loop externo faz).

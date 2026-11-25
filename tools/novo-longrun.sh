@@ -5,7 +5,7 @@ set -euo pipefail
 [ $# -eq 2 ] || { echo "uso: $0 <pasta-do-projeto> <slug>" >&2; exit 1; }
 proj=$1; slug=$2
 tpl="$(cd "$(dirname "$0")/.." && pwd)/templates"
-[ -d "$proj" ] || { echo "projeto não existe: $proj" >&2; exit 1; }
+[ -d "$proj" ] || { echo "projeto nêo existe: $proj" >&2; exit 1; }
 dir="$proj/longrun/$(date +%F)-$slug"
 [ -e "$dir" ] && { echo "já existe: $dir" >&2; exit 1; }
 mkdir -p "$dir"

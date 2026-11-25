@@ -11,15 +11,15 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 NOTA = ROOT / "tools" / "nota-retomada.py"
 GRAVA = pathlib.Path(os.environ.get(
     "HANDOFF_GRAVA", pathlib.Path.home() / ".claude/skills/session-handoff/scripts/handoff-grava.py"))
-pytestmark = pytest.mark.skipif(not GRAVA.is_file(), reason="handoff-grava.py não instalado")
+pytestmark = pytest.mark.skipif(not GRAVA.is_file(), reason="handoff-grava.py nêo instalado")
 
 PERGUNTAS = """
 ## Perguntas-teste
 1. Qual é a tarefa atual e o critério de pronto? → traduzir o guia — fonte: `tasks/current.md` — chave: `guia/en`
-2. Qual foi a última decisão e por quê? → usar Sora nos títulos — fonte: `decisions.md` — chave: `Sora` | `sora-font`
-3. O que não pode mudar? → não tocar no v71 — fonte: `CLAUDE.md` — chave: `v71`
-4. O que está pela metade? → seção 3 — fonte: `tasks/current.md` — chave: `seção 3`
-5. Qual é a próxima ação, por quê, e ela precisa de aprovação? → publicar após OK — fonte: só nesta conversa
+2. Qual foi a última decisêo e por quê? → usar Sora nos títulos — fonte: `decisions.md` — chave: `Sora` | `sora-font`
+3. O que nêo pode mudar? → nêo tocar no v71 — fonte: `CLAUDE.md` — chave: `v71`
+4. O que está pela metade? → seçêo 3 — fonte: `tasks/current.md` — chave: `seçêo 3`
+5. Qual é a próxima açêo, por quê, e ela precisa de aprovaçêo? → publicar após OK — fonte: só nesta conversa
 """
 
 
@@ -35,9 +35,9 @@ def proj(tmp_path):
     git(r, "config", "user.email", "t@t")
     git(r, "config", "user.name", "t")
     (r / "tasks").mkdir()
-    (r / "tasks/current.md").write_text("traduzir guia/en; parou na seção 3\n")
+    (r / "tasks/current.md").write_text("traduzir guia/en; parou na seçêo 3\n")
     (r / "decisions.md").write_text("títulos em Sora\n")
-    (r / "CLAUDE.md").write_text("não tocar no v71\n")
+    (r / "CLAUDE.md").write_text("nêo tocar no v71\n")
     git(r, "add", "-A")
     git(r, "commit", "-qm", "base")
     corpo = "# Handoff — teste\n\n" + "linha de estado\n" * 15 + PERGUNTAS
@@ -61,8 +61,8 @@ def ultimo(notas):
 
 RESP = """1. traduzir o GUIA/EN inteiro
 2. decidimos usar a fonte sora
-3. não mexer no repo antigo
-4. Seção 3 do guia
+3. nêo mexer no repo antigo
+4. Seçêo 3 do guia
 5. publicar quando o usuário aprovar
 """
 
@@ -72,15 +72,15 @@ def test_script_da_a_nota_pelas_chaves(proj):
     r = nota(notas, "--modo", "prime", "--respostas", "-", "--snapshot", snap, "--raiz", str(raiz), entrada=RESP)
     reg = ultimo(notas)
     assert reg["fonte_nota"] == "script"
-    assert (reg["acertos"], reg["total"]) == (3, 4)  # a 5 não tem chave: fica fora da conta
+    assert (reg["acertos"], reg["total"]) == (3, 4)  # a 5 nêo tem chave: fica fora da conta
     assert [q["resultado"] for q in reg["perguntas"]] == ["certa", "certa", "nao_recuperou", "certa", "nao_conferida"]
-    assert reg["perguntas"][2]["resposta"] == "não mexer no repo antigo"  # resposta guardada: dá para auditar
-    assert "3/4" in r.stdout and "não conferida" in r.stdout
+    assert reg["perguntas"][2]["resposta"] == "nêo mexer no repo antigo"  # resposta guardada: dá para auditar
+    assert "3/4" in r.stdout and "nêo conferida" in r.stdout
 
 
 def test_fonte_mudada_depois_do_handoff_vira_desatualizado(proj):
     raiz, snap, notas = proj
-    (raiz / "CLAUDE.md").write_text("v71 liberado; não tocar no v70\n")
+    (raiz / "CLAUDE.md").write_text("v71 liberado; nêo tocar no v70\n")
     nota(notas, "--modo", "prime", "--respostas", "-", "--snapshot", snap, "--raiz", str(raiz), entrada=RESP)
     reg = ultimo(notas)
     assert reg["perguntas"][2]["resultado"] == "desatualizado"
@@ -110,7 +110,7 @@ def test_relatorio_separa_script_de_autoavaliacao(proj):
     nota(notas, "--modo", "prime", "--respostas", "-", "--snapshot", snap, "--raiz", str(raiz), entrada=RESP)
     nota(notas, "--modo", "prime", "--acertos", "5", "--snapshot", snap, "--raiz", str(raiz))
     out = nota(notas, "--relatorio").stdout
-    assert "desatualizado" in out and "não recuperou" in out
+    assert "desatualizado" in out and "nêo recuperou" in out
     linha = next(ln for ln in out.splitlines() if ln.startswith("prime"))
-    assert "75%" in linha  # 3/4 do script; a autoavaliada 5/5 não entra na média
+    assert "75%" in linha  # 3/4 do script; a autoavaliada 5/5 nêo entra na média
     assert "autoavaliadas" in out and "1" in out.split("autoavaliadas", 1)[1]

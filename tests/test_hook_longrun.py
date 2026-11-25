@@ -52,7 +52,7 @@ def ctx(out):
 
 def test_faixa2_dispara_sobre_o_ponto_de_compactacao(tmp_path):
     a = Ambiente(tmp_path)
-    a.linhas(assistente(730_000))  # 75% do ponto de compactação (~967 mil); com o teto antigo de 225 mil seria 324%
+    a.linhas(assistente(730_000))  # 75% do ponto de compactaçêo (~967 mil); com o teto antigo de 225 mil seria 324%
     out = a.run("PostToolUse")
     assert "grave o handoff AGORA" in ctx(out)
     assert a.run("PostToolUse") == {}  # uma vez por faixa
@@ -101,8 +101,8 @@ def test_cobra_e_depois_desiste(tmp_path):
     a.linhas(assistente(730_000))
     a.run("PostToolUse")
     saidas = [a.run("PostToolUse") for _ in range(30)]
-    cobrancas = [o for o in saidas if "AINDA NÃO FOI GRAVADO" in ctx(o)]
-    desistiu = [o for o in saidas if "NÃO foi gravado" in o.get("systemMessage", "")]
+    cobrancas = [o for o in saidas if "AINDA NêO FOI GRAVADO" in ctx(o)]
+    desistiu = [o for o in saidas if "NêO foi gravado" in o.get("systemMessage", "")]
     assert len(cobrancas) == 2 and len(desistiu) == 1
 
 
@@ -116,8 +116,8 @@ def test_sem_pasta_handoffs_nao_cobra(tmp_path):
 def test_terceira_compactacao_pede_sessao_nova(tmp_path):
     a = Ambiente(tmp_path)
     outs = [a.run("SessionStart", source="compact") for _ in range(3)]
-    assert "sessão nova" not in ctx(outs[1])
-    assert "3ª compactação" in ctx(outs[2]) and "/clear" in outs[2].get("systemMessage", "")
+    assert "sessêo nova" not in ctx(outs[1])
+    assert "3ª compactaçêo" in ctx(outs[2]) and "/clear" in outs[2].get("systemMessage", "")
 
 
 def test_pausa_bloqueia_uma_vez(tmp_path):
@@ -189,7 +189,7 @@ def test_estado_antigo_numero_puro(tmp_path):
 
 def test_continuo_pede_uma_vez_e_respeita_intervalo(tmp_path):
     a = Ambiente(tmp_path)
-    a.env["LONGRUN_CONTINUO_TOKENS"] = "200000"  # modo antigo, desligado por padrão desde 1.5.1
+    a.env["LONGRUN_CONTINUO_TOKENS"] = "200000"  # modo antigo, desligado por padrêo desde 1.5.1
     a.linhas(assistente(260_000))
     out = a.run("Stop")
     assert out.get("decision") == "block" and "Handoff contínuo" in out["reason"]
@@ -198,14 +198,14 @@ def test_continuo_pede_uma_vez_e_respeita_intervalo(tmp_path):
 
 def test_continuo_nao_repete_quando_o_stop_ja_fez_continuar(tmp_path):
     a = Ambiente(tmp_path)
-    a.env["LONGRUN_CONTINUO_TOKENS"] = "200000"  # modo antigo, desligado por padrão desde 1.5.1
+    a.env["LONGRUN_CONTINUO_TOKENS"] = "200000"  # modo antigo, desligado por padrêo desde 1.5.1
     a.linhas(assistente(260_000))
     assert a.run("Stop", stop_hook_active=True) == {}
 
 
 def test_continuo_pula_com_handoff_recente_ou_contexto_pequeno(tmp_path):
     a = Ambiente(tmp_path)
-    a.env["LONGRUN_CONTINUO_TOKENS"] = "200000"  # modo antigo, desligado por padrão desde 1.5.1
+    a.env["LONGRUN_CONTINUO_TOKENS"] = "200000"  # modo antigo, desligado por padrêo desde 1.5.1
     rel = "handoffs/history/2026-10-15T060000Z.md"
     (a.proj / rel).write_text("x" * 300)
     a.linhas(assistente(260_000), escrita(rel))
@@ -224,7 +224,7 @@ def test_continuo_pula_com_handoff_recente_ou_contexto_pequeno(tmp_path):
 
 def test_continuo_depois_confere_o_handoff(tmp_path):
     a = Ambiente(tmp_path)
-    a.env["LONGRUN_CONTINUO_TOKENS"] = "200000"  # modo antigo, desligado por padrão desde 1.5.1
+    a.env["LONGRUN_CONTINUO_TOKENS"] = "200000"  # modo antigo, desligado por padrêo desde 1.5.1
     a.linhas(assistente(255_000))
     a.run("Stop")
     rel = "handoffs/history/2026-10-15T070000Z.md"
@@ -246,7 +246,7 @@ def test_faixa3_nao_manda_parar_a_tarefa(tmp_path):
     a = Ambiente(tmp_path)
     a.linhas(assistente(860_000))
     texto = ctx(a.run("PostToolUse"))
-    assert "CONTINUE a tarefa" in texto and "Não abra trabalho novo" not in texto
+    assert "CONTINUE a tarefa" in texto and "Nêo abra trabalho novo" not in texto
     assert texto.count("Depois avise") == 1
 
 
@@ -263,10 +263,10 @@ def test_pos_compactacao_com_handoff_recente_nao_cobra(tmp_path):
     a.linhas(assistente(30_000), escrita(rel))
     out = a.run("SessionStart", source="compact")
     assert "releia" in ctx(out)
-    assert all("AINDA NÃO FOI GRAVADO" not in ctx(a.run("PostToolUse")) for _ in range(12))
+    assert all("AINDA NêO FOI GRAVADO" not in ctx(a.run("PostToolUse")) for _ in range(12))
 
 
-# ---------- 1.5.1: handoff por ociosidade (agenda no Stop, grava numa cópia da sessão se ficar parada) ----------
+# ---------- 1.5.1: handoff por ociosidade (agenda no Stop, grava numa cópia da sessêo se ficar parada) ----------
 import importlib.util
 
 _spec = importlib.util.spec_from_file_location("hook", HOOK)
@@ -297,7 +297,7 @@ def test_stop_nao_agenda_com_contexto_pequeno_sem_handoffs_ou_na_copia(tmp_path)
     b.run("Stop")
     (tmp_path / "c").mkdir()
     c = Ambiente(tmp_path / "c")
-    c.env["LONGRUN_HEADLESS"] = "1"  # a própria cópia não agenda outra
+    c.env["LONGRUN_HEADLESS"] = "1"  # a própria cópia nêo agenda outra
     c.linhas(assistente(285_000))
     c.run("Stop")
     assert agenda(tmp_path) == [] and agenda(tmp_path / "b") == [] and agenda(tmp_path / "c") == []
@@ -357,7 +357,7 @@ def test_ocioso_nao_grava_se_a_sessao_andou_ou_agendamento_velho(tmp_path):
 
 def test_ocioso_grava_mesmo_com_linhas_sem_carimbo_depois_do_stop(tmp_path):
     """18/10/2026: o Claude Code acrescenta api-request-blob/cost-state sem timestamp depois da resposta; a data do
-    arquivo mudava e o hook concluía 'a sessão andou' — o curso do-chat-ao-agente-v71 ficou sem handoff."""
+    arquivo mudava e o hook concluía 'a sessêo andou' — o curso do-chat-ao-agente-v71 ficou sem handoff."""
     a = Ambiente(tmp_path)
     a.linhas(assistente(600_000, quando=time.time() - 31 * 60))
     a.run("Stop")
@@ -400,7 +400,7 @@ def test_ocioso_regrava_se_o_handoff_e_anterior_ao_ultimo_trabalho(tmp_path):
     assert st["handoff_ocioso"]["arquivo"] != "handoffs/history/velho.md"
 
 
-# --- 1.6.1: medição de retomada (perguntas-teste de memória × /prime) ---
+# --- 1.6.1: mediçêo de retomada (perguntas-teste de memória × /prime) ---
 
 NOTA = ROOT / "tools" / "nota-retomada.py"
 SNAP_PT = "# Handoff\n\n## Perguntas-teste\n1. Qual é a tarefa atual? → x — fonte: `a.md`\n" + "linha\n" * 40
@@ -409,7 +409,7 @@ SNAP_PT = "# Handoff\n\n## Perguntas-teste\n1. Qual é a tarefa atual? → x —
 def com_perguntas(a, nome="2026-10-17T010000Z-x.md", desta_sessao=True):
     (a.proj / "handoffs/history" / nome).write_text(SNAP_PT)
     rel = f"handoffs/history/{nome}"
-    if desta_sessao:  # a transcrição mostra a saída do handoff-grava.py desta sessão
+    if desta_sessao:  # a transcriçêo mostra a saída do handoff-grava.py desta sessêo
         a.linhas({"type": "user", "timestamp": iso(time.time() - 3 * 3600), "message": {"role": "user", "content": [
             {"type": "tool_result", "tool_use_id": "g", "content": f"snapshot: {rel}"}]}})
     return rel
@@ -419,16 +419,16 @@ def test_compactacao_pede_respostas_de_memoria_antes_do_handoff(tmp_path):
     a = Ambiente(tmp_path)
     rel = com_perguntas(a)
     texto = ctx(a.run("SessionStart", source="compact"))
-    assert "MEDIÇÃO DE RETOMADA (modo compactada)" in texto
+    assert "MEDIÇêO DE RETOMADA (modo compactada)" in texto
     assert "de memória" in texto and "O que está pela metade?" in texto
     assert rel in texto and "nota-retomada.py" in texto and "--modo compactada" in texto
-    assert texto.index("MEDIÇÃO") < texto.index("releia")  # mede antes de reler
+    assert texto.index("MEDIÇêO") < texto.index("releia")  # mede antes de reler
 
 
 def test_sem_secao_perguntas_nao_mede(tmp_path):
     a = Ambiente(tmp_path)
     (a.proj / "handoffs/history/2026-10-17T010000Z-x.md").write_text("# Handoff antigo\n" + "l\n" * 40)
-    assert "MEDIÇÃO" not in ctx(a.run("SessionStart", source="compact"))
+    assert "MEDIÇêO" not in ctx(a.run("SessionStart", source="compact"))
 
 
 def test_resume_mede_como_retomada(tmp_path):
@@ -445,7 +445,7 @@ def test_volta_da_pausa_mede_uma_vez_como_continuada(tmp_path):
     assert a.run("UserPromptSubmit", prompt="oi").get("decision") == "block"
     texto = ctx(a.run("UserPromptSubmit", prompt="oi"))
     assert "(modo continuada)" in texto and "--tokens 200000" in texto
-    assert "MEDIÇÃO" not in ctx(a.run("UserPromptSubmit", prompt="oi"))
+    assert "MEDIÇêO" not in ctx(a.run("UserPromptSubmit", prompt="oi"))
 
 
 def test_clear_pede_nota_do_prime(tmp_path):
@@ -459,7 +459,7 @@ def test_medir_desligado(tmp_path):
     a = Ambiente(tmp_path)
     com_perguntas(a)
     a.env["LONGRUN_MEDIR"] = "0"
-    assert "MEDIÇÃO" not in ctx(a.run("SessionStart", source="compact"))
+    assert "MEDIÇêO" not in ctx(a.run("SessionStart", source="compact"))
     assert "--modo prime" not in ctx(a.run("SessionStart", source="clear"))
 
 
@@ -491,7 +491,7 @@ def test_pausa_aponta_o_handoff_desta_sessao_e_nao_o_mais_novo(tmp_path):
     hist = a.proj / "handoffs" / "history"
     meu, outro = "2026-10-17T100000Z-robot.md", "2026-10-17T110000Z-outro.md"
     (hist / meu).write_text("x" * 300)
-    (hist / outro).write_text("x" * 300)  # gravado depois por outra sessão
+    (hist / outro).write_text("x" * 300)  # gravado depois por outra sessêo
     a.linhas(resultado_grava(f"handoffs/history/{meu}", quando=time.time() - 2 * 3600 - 60),
              assistente(200_000, quando=time.time() - 2 * 3600))
     out = a.run("UserPromptSubmit", prompt="oi")
@@ -504,16 +504,16 @@ def test_pausa_sem_handoff_da_sessao_mantem_prime_simples(tmp_path):
     a.linhas(assistente(200_000, quando=time.time() - 2 * 3600))
     out = a.run("UserPromptSubmit", prompt="oi")
     assert "/prime handoffs/history/" not in out["reason"]
-    assert "NENHUM handoff desta sessão" in out["reason"]
+    assert "NENHUM handoff desta sessêo" in out["reason"]
 
 
 def test_nao_mede_contra_handoff_de_outra_sessao(tmp_path):
     a = Ambiente(tmp_path)
-    com_perguntas(a, desta_sessao=False)  # gravado por outra sessão no mesmo projeto
-    assert "MEDIÇÃO" not in ctx(a.run("SessionStart", source="compact"))
+    com_perguntas(a, desta_sessao=False)  # gravado por outra sessêo no mesmo projeto
+    assert "MEDIÇêO" not in ctx(a.run("SessionStart", source="compact"))
     a.linhas(assistente(200_000, quando=time.time() - 2 * 3600))
     assert a.run("UserPromptSubmit", prompt="oi").get("decision") == "block"
-    assert "MEDIÇÃO" not in ctx(a.run("UserPromptSubmit", prompt="oi"))
+    assert "MEDIÇêO" not in ctx(a.run("UserPromptSubmit", prompt="oi"))
 
 
 def test_mede_contra_o_handoff_desta_sessao_mesmo_com_outro_mais_novo(tmp_path):
@@ -537,7 +537,7 @@ def test_volta_antes_de_1h_mostra_linha_do_handoff_automatico_uma_vez(tmp_path):
     a.linhas(assistente(250_000, quando=time.time() - 40 * 60))
     rel = _com_ocioso(a, time.time() - 5 * 60)
     out = a.run("UserPromptSubmit", prompt="oi")
-    assert out.get("decision") is None  # não bloqueia
+    assert out.get("decision") is None  # nêo bloqueia
     msg = out.get("systemMessage", "")
     assert "Handoff gravado sozinho" in msg and f"\n/clear\n/prime {rel}" in msg
     assert "Handoff gravado sozinho" not in a.run("UserPromptSubmit", prompt="oi").get("systemMessage", "")
@@ -553,7 +553,7 @@ def test_pausa_longa_cita_o_automatico_e_nao_repete_a_linha(tmp_path):
 
 
 def test_pausa_nao_bloqueia_aviso_automatico_nem_headless(monkeypatch):
-    # 13/11/2026: o bloqueio da pausa matou a sessão headless do continua (ia-no-bolso ficou sem publicar)
+    # 13/11/2026: o bloqueio da pausa matou a sessêo headless do continua (ia-no-bolso ficou sem publicar)
     monkeypatch.setattr(hook, "ultima_resposta", lambda t: time.time() - 3 * 3600)
     monkeypatch.setattr(hook, "uso_contexto", lambda t: (300_000, None))
     monkeypatch.delenv("CLAUDE_CODE_ENTRYPOINT", raising=False)

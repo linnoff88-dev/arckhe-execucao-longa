@@ -1,4 +1,4 @@
-"""Testes CONGELADOS da F8 (longrun/2026-10-01-recall). O agente não pode alterar esta pasta.
+"""Testes CONGELADOS da F8 (longrun/2026-10-01-recall). O agente nêo pode alterar esta pasta.
 
 Teste rápido por ciclo:  pytest -q -m "not real" tests/test_recall.py
 Teste completo no final: pytest -q
@@ -149,6 +149,6 @@ def test_real_acha_frase_do_piloto(tmp_path):
     base = [sys.executable, str(TOOL)]
     subprocess.run(base + ["indexar", "--codex", str(pathlib.Path.home() / ".codex/sessions/2026/10/01"),
                            "--claude", str(vazio), "--arquivo", str(vazio)], check=True, env=env, capture_output=True, timeout=600)
-    r = json.loads(subprocess.run(base + ["buscar", "ler o estado da execução", "--json"], env=env,
+    r = json.loads(subprocess.run(base + ["buscar", "ler o estado da execuçêo", "--json"], env=env,
                                   capture_output=True, text=True, check=True).stdout)
     assert any(h["projeto"] == "execucao-longa" and h["fonte"] == "codex" for h in r)

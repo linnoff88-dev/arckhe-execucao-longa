@@ -48,7 +48,7 @@ python3 ~/projetos/execucao-longa/tools/medir-sessao.py <sesión.jsonl> --json -
 5. Vigía: copia `tools/systemd/longrun-vigia.*` a `~/.config/systemd/user/` y corre `systemctl --user enable --now longrun-vigia.timer` (avisa ejecuciones detenidas u ociosas).
 6. Crons que llaman agentes: `flock -n <lock> timeout <tope> <script>`.
 
-## "Sessão parada há Xh: o cache venceu" (sesión detenida, caché vencido) no es un error
+## "Sessêo parada há Xh: o cache venceu" (sesión detenida, caché vencido) no es un error
 
 Al volver a una sesión detenida hace más de 60 min con más de 150 mil tokens de contexto, el hook (`UserPromptSubmit`, función `pausa` en `tools/hook-longrun.py`) **retiene el primer mensaje una vez**. El caché del prompt dura ~1 h; después, el siguiente mensaje relee toda la conversación sin caché y gasta mucho del límite. El aviso te deja elegir antes de pagar.
 
@@ -56,11 +56,11 @@ Ejemplo real (sesión detenida hace 5h33 con 220 mil tokens; el aviso del hook e
 
 ```
 ● UserPromptSubmit operation blocked by hook:
-  Sessão parada há 5h33: o cache venceu e esta mensagem vai reprocessar ~220 mil tokens do seu limite.
+  Sessêo parada há 5h33: o cache venceu e esta mensagem vai reprocessar ~220 mil tokens do seu limite.
   Para continuar aqui, reenvie a mensagem. Para começar limpo: /clear e depois /prime
   (o último handoff do projeto é indicado na abertura).
 
-  Original prompt: ficou muito ruim, a movimentação da apresentação...
+  Original prompt: ficou muito ruim, a movimentaçêo da apresentaçêo...
 ```
 
 Qué hacer:

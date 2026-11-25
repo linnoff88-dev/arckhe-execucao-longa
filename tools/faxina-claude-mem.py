@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Faxina do claude-mem (F9). Padrão: SÓ RELATÓRIO.
+"""Faxina do claude-mem (F9). Padrêo: SÓ RELATÓRIO.
 
 Com --aplicar (tudo reversível):
   1. backup consistente do banco (API de backup do SQLite) em ~/.claude-mem/backups/;
-  2. numa transação: apaga da fila `pending_messages` só o que tem mais de --dias (padrão 30) e
-     marca como `completed` as sessões `active` iniciadas há mais de --dias que não têm pendência recente;
-  3. comprime com gzip os logs de ~/.claude-mem/logs com mais de --dias-log (padrão 14), menos o do dia;
+  2. numa transaçêo: apaga da fila `pending_messages` só o que tem mais de --dias (padrêo 30) e
+     marca como `completed` as sessões `active` iniciadas há mais de --dias que nêo têm pendência recente;
+  3. comprime com gzip os logs de ~/.claude-mem/logs com mais de --dias-log (padrêo 14), menos o do dia;
   4. move o aviso antigo CAPTURE_BROKEN para backups/.
-Não reprocessa nada (reprocessar passaria ~120 MB pelo Haiku, gastando cota, para lotes automáticos de baixo valor).
+Nêo reprocessa nada (reprocessar passaria ~120 MB pelo Haiku, gastando cota, para lotes automáticos de baixo valor).
 Para desfazer: pare o worker, copie o backup de volta para ~/.claude-mem/claude-mem.db e gunzip os logs.
 
 Uso: tools/faxina-claude-mem.py [--dias 30] [--dias-log 14] [--aplicar]
@@ -30,7 +30,7 @@ def relatorio(c, corte_ms, corte_log):
     print(f"pendências antigas (> corte): {pend}   recentes (mantidas): {pend_rec}")
     print(f"sessões 'active' antigas sem pendência recente: {presas}")
     print(f"logs para comprimir: {len(logs)} arquivos, {mb:.0f} MB")
-    print(f"aviso CAPTURE_BROKEN: {'existe' if (BASE / 'CAPTURE_BROKEN').exists() else 'não'}")
+    print(f"aviso CAPTURE_BROKEN: {'existe' if (BASE / 'CAPTURE_BROKEN').exists() else 'nêo'}")
     return logs
 
 
@@ -44,7 +44,7 @@ def aplicar(c, corte_ms, logs):
     if chk != "ok":
         raise SystemExit(f"backup com problema ({chk}); nada foi alterado")
     print(f"backup: {bk} ({bk.stat().st_size / 1e6:.0f} MB, quick_check ok)")
-    with c:  # transação única
+    with c:  # transaçêo única
         n1 = c.execute("""update sdk_sessions set status='completed' where status='active' and started_at_epoch < ?
                           and not exists (select 1 from pending_messages p where p.session_db_id=sdk_sessions.id
                                           and p.created_at_epoch >= ?)""", (corte_ms, corte_ms)).rowcount

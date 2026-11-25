@@ -1,4 +1,4 @@
-# Instrução para Execução Longa no Codex
+# Instruçêo para Execuçêo Longa no Codex
 
 Use este modelo no início de uma tarefa longa.
 
@@ -11,16 +11,16 @@ OBJETIVO:
 Trabalhe de forma contínua até atingir esse objetivo.
 
 REGRAS:
-- não pare ao terminar uma etapa;
-- sempre escolha a próxima ação útil;
+- nêo pare ao terminar uma etapa;
+- sempre escolha a próxima açêo útil;
 - execute, teste, observe, corrija e continue;
 - mantenha o estado importante em arquivos;
-- não dependa apenas da memória da conversa;
-- atualize o progresso durante a execução;
-- após compactação, releia os arquivos de estado;
-- só peça minha intervenção se houver bloqueio real, credencial ausente, risco destrutivo ou decisão de negócio;
+- nêo dependa apenas da memória da conversa;
+- atualize o progresso durante a execuçêo;
+- após compactaçêo, releia os arquivos de estado;
+- só peça minha intervençêo se houver bloqueio real, credencial ausente, risco destrutivo ou decisêo de negócio;
 - para decisões técnicas reversíveis e seguras, decida e continue;
-- valide o resultado na prática, não apenas pelo código.
+- valide o resultado na prática, nêo apenas pelo código.
 
 Use estes arquivos:
 
@@ -53,7 +53,7 @@ decisions.md
 CICLO DE TRABALHO:
 
 ANALISAR
-→ ESCOLHER PRÓXIMA AÇÃO
+→ ESCOLHER PRÓXIMA AÇêO
 → EXECUTAR
 → TESTAR
 → OBSERVAR
@@ -61,36 +61,36 @@ ANALISAR
 → ATUALIZAR ESTADO
 → CONTINUAR
 
-CONDIÇÃO DE PARADA:
+CONDIÇêO DE PARADA:
 
-Não encerre porque trabalhou muito ou terminou uma etapa.
+Nêo encerre porque trabalhou muito ou terminou uma etapa.
 
 Encerre somente quando:
 1. o objetivo estiver concluído;
 2. os critérios de sucesso estiverem validados;
-3. não houver pendências relevantes;
+3. nêo houver pendências relevantes;
 4. ou existir um bloqueio real que dependa de mim.
 ```
 
 ## Regra principal
 
-> Enquanto existir uma próxima ação objetiva, segura e alinhada ao objetivo, execute-a e continue sem esperar nova instrução.
+> Enquanto existir uma próxima açêo objetiva, segura e alinhada ao objetivo, execute-a e continue sem esperar nova instruçêo.
 
 ## Por que isso funciona melhor
 
-Não instrua:
+Nêo instrua:
 
 > "trabalhe por 10 horas"
 
 Prefira:
 
-> "continue trabalhando até que esta condição verificável seja atingida"
+> "continue trabalhando até que esta condiçêo verificável seja atingida"
 
 Agentes trabalham melhor quando possuem:
 
 - objetivo claro;
-- condição de sucesso;
+- condiçêo de sucesso;
 - autonomia delimitada;
 - critérios de parada;
 - estado persistente;
-- ciclo de validação.
+- ciclo de validaçêo.

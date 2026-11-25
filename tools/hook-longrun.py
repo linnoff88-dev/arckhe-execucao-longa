@@ -1,60 +1,60 @@
 #!/usr/bin/env python3
-"""Hook do Claude Code para execuções longas, handoff conferido e sessão parada (cache vencido).
+"""Hook do Claude Code para execuções longas, handoff conferido e sessêo parada (cache vencido).
 
-Em QUALQUER sessão (sem longrun ativo):
+Em QUALQUER sessêo (sem longrun ativo):
   PostToolUse / UserPromptSubmit → nas faixas 2 e 3 do contexto: grave o handoff agora (skill session-handoff),
-      enquanto o cache ainda está quente; na faixa 3 também sugira sessão nova.
-  SessionStart (compact)        → houve compactação: releia o handoff recente desta sessão junto com o resumo (ou grave um, se não houver); na 3ª compactação da
-      mesma sessão, peça também sessão nova (/clear + /prime).
-  Conferência do handoff        → depois de cada pedido, o hook procura na transcrição uma gravação em
-      handoffs/history/ feita depois do pedido e confere que o arquivo existe. Se em 8 eventos não houver,
-      cobra de novo (até 2 vezes) e depois avisa o usuário que o handoff NÃO foi gravado. Ao achar, avisa
+      enquanto o cache ainda está quente; na faixa 3 também sugira sessêo nova.
+  SessionStart (compact)        → houve compactaçêo: releia o handoff recente desta sessêo junto com o resumo (ou grave um, se nêo houver); na 3ª compactaçêo da
+      mesma sessêo, peça também sessêo nova (/clear + /prime).
+  Conferência do handoff        → depois de cada pedido, o hook procura na transcriçêo uma gravaçêo em
+      handoffs/history/ feita depois do pedido e confere que o arquivo existe. Se em 8 eventos nêo houver,
+      cobra de novo (até 2 vezes) e depois avisa o usuário que o handoff NêO foi gravado. Ao achar, avisa
       "handoff conferido". Só vale em projeto com a pasta handoffs/.
   UserPromptSubmit após pausa   → se a última resposta foi há mais de 60 min (o cache venceu) e o contexto é
       grande, BLOQUEIA uma vez o envio e explica: reenviar continua (relendo tudo sem cache) ou /clear limpa.
-      Desde a 1.7.1 o aviso traz /prime com o snapshot gravado por ESTA sessão (saída do handoff-grava.py na
-      transcrição), não o mais novo do projeto, que pode ser de outra sessão.
-      1.8.5: sem handoff desta sessão, o aviso diz que NÃO há handoff e pede para gravar antes do /clear.
+      Desde a 1.7.1 o aviso traz /prime com o snapshot gravado por ESTA sessêo (saída do handoff-grava.py na
+      transcriçêo), nêo o mais novo do projeto, que pode ser de outra sessêo.
+      1.8.5: sem handoff desta sessêo, o aviso diz que NêO há handoff e pede para gravar antes do /clear.
       1.8.2: depois de um handoff por ociosidade, quem volta ANTES de 1 h (sem bloqueio) vê uma linha visível com
       a hora e /clear + /prime <arquivo>, uma vez por handoff.
   SessionStart (clear)          → aponta o último handoff do projeto para o agente ler com /prime se o pedido
       continuar aquele trabalho.
-  Stop (handoff por ociosidade, 1.5.x) → ao fim de uma resposta, com contexto ≥ 200 mil tokens (piso da compactação
-      por ociosidade) e a pasta handoffs/, só AGENDA (systemd-run --user, um timer por sessão, refeito a cada resposta)
-      uma conferência para daqui a 45 min (1.9.6; era 30). Se a sessão continuar parada (transcrição sem mudança), sem handoff desta
-      sessão gravado até 5 min antes da última resposta (1.8.6; antes eram 30 min e o fim do trabalho ficava de fora) e com o cache de 1 h ainda valendo (< 55 min), o próprio hook grava o handoff numa
-      CÓPIA da sessão (claude -p --resume --fork-session, mesmo modelo → cache quente), que só pode rodar o
+  Stop (handoff por ociosidade, 1.5.x) → ao fim de uma resposta, com contexto ≥ 200 mil tokens (piso da compactaçêo
+      por ociosidade) e a pasta handoffs/, só AGENDA (systemd-run --user, um timer por sessêo, refeito a cada resposta)
+      uma conferência para daqui a 45 min (1.9.6; era 30). Se a sessêo continuar parada (transcriçêo sem mudança), sem handoff desta
+      sessêo gravado até 5 min antes da última resposta (1.8.6; antes eram 30 min e o fim do trabalho ficava de fora) e com o cache de 1 h ainda valendo (< 55 min), o próprio hook grava o handoff numa
+      CÓPIA da sessêo (claude -p --resume --fork-session, mesmo modelo → cache quente), que só pode rodar o
       handoff-grava.py e ler arquivos. Nada interrompe quem está trabalhando: o pedido "Handoff contínuo" da 1.1–1.4
-      (block no Stop a cada 30 min de trabalho) fica desligado por padrão (LONGRUN_CONTINUO_TOKENS=200000 religa).
-  Medição de retomada (1.6.x) → se o snapshot mais novo do projeto tem a seção "Perguntas-teste" (kit
+      (block no Stop a cada 30 min de trabalho) fica desligado por padrêo (LONGRUN_CONTINUO_TOKENS=200000 religa).
+  Mediçêo de retomada (1.6.x) → se o snapshot mais novo do projeto tem a seçêo "Perguntas-teste" (kit
       agente-claude-codex 1.5.2+), depois de compactar (modo compactada), de `--resume` (retomada) e no reenvio
       depois da pausa com cache vencido (continuada), o agente responde as 5 perguntas DE MEMÓRIA antes de abrir o
-      handoff, e manda as respostas para tools/nota-retomada.py, que dá a nota pelas chaves (1.10.6); na sessão limpa, pede a nota do /prime (prime).
+      handoff, e manda as respostas para tools/nota-retomada.py, que dá a nota pelas chaves (1.10.6); na sessêo limpa, pede a nota do /prime (prime).
       `nota-retomada.py --relatorio` compara os modos. LONGRUN_MEDIR=0 desliga.
 
-Com longrun/*/state.md sem "concluído" no projeto, valem as mensagens de execução longa abaixo
+Com longrun/*/state.md sem "concluído" no projeto, valem as mensagens de execuçêo longa abaixo
 (que também incluem o handoff nas faixas 2 e 3):
 
   PreCompact                    → systemMessage: salve state/progress/canal antes do resumo
   SessionStart (compact|resume) → additionalContext: releia goal → state → plan → canal → fim de progress/failures
-  PostToolUse / UserPromptSubmit → faixas de uso do contexto (padrão 50/70/85%), uma vez por faixa por sessão:
+  PostToolUse / UserPromptSubmit → faixas de uso do contexto (padrêo 50/70/85%), uma vez por faixa por sessêo:
       faixa 1: registrar conhecimento no canal.md
       faixa 2: atualizar estado e pedir /compact
-      faixa 3: handoff + seguir a tarefa em curso; sessão nova + /prime só quando ela terminar
+      faixa 3: handoff + seguir a tarefa em curso; sessêo nova + /prime só quando ela terminar
 
 A % é calculada sobre o ponto em que o Claude Code compacta por TAMANHO: ~967 mil nos modelos de 1M (doc
 settings-reference; CLAUDE_CODE_AUTO_COMPACT_WINDOW ou LONGRUN_TETO mudam) → faixas em ~484/677/822 mil.
-As 93 compactações do Opus 5.5 de 07 a 15/10/2026 entre 200 e 575 mil NÃO eram por tamanho: todas vieram
-53–58 min depois da última resposta (compactação por OCIOSIDADE, antes do cache de 1 h vencer, só acima de
+As 93 compactações do Opus 5.5 de 07 a 15/10/2026 entre 200 e 575 mil NêO eram por tamanho: todas vieram
+53–58 min depois da última resposta (compactaçêo por OCIOSIDADE, antes do cache de 1 h vencer, só acima de
 ~200 mil). O 1.2.x usava teto de 225 mil por ter lido isso errado, e as faixas disparavam no meio do trabalho.
-Depois de uma compactação a % cai e as faixas voltam a valer.
+Depois de uma compactaçêo a % cai e as faixas voltam a valer.
 
 Ajustes por ambiente: LONGRUN_FAIXAS="50,70,85"  LONGRUN_TETO=<tokens>  LONGRUN_JANELA=<força a janela>
   LONGRUN_PAUSA_MIN=60  LONGRUN_PAUSA_TOKENS=150000 (0 desliga o bloqueio)  LONGRUN_DEBUG=<arquivo>
   LONGRUN_OCIOSO_MIN=45  LONGRUN_OCIOSO_TOKENS=200000 (0 desliga)  LONGRUN_CACHE_MIN=55
   LONGRUN_CONTINUO_TOKENS=0 (o pedido antigo no Stop; >0 religa)  LONGRUN_CONTINUO_MIN=30
   Testes: LONGRUN_AGENDAR_ARQ=<arquivo> registra o agendamento sem systemd; LONGRUN_CLAUDE_CMD troca o claude da cópia.
-O Claude Code grava a transcrição com atraso: o aviso de faixa costuma chegar uma chamada de ferramenta depois.
+O Claude Code grava a transcriçêo com atraso: o aviso de faixa costuma chegar uma chamada de ferramenta depois.
 """
 import datetime, json, os, pathlib, re, subprocess, sys, time
 
@@ -94,7 +94,7 @@ def ativas(raiz):
     return out
 
 
-# ---------- estado por sessão ----------
+# ---------- estado por sessêo ----------
 def arq_estado(d):
     return ESTADO / re.sub(r"[^A-Za-z0-9_-]", "_", d.get("session_id", "sem-id"))
 
@@ -116,7 +116,7 @@ def salvar(d, st):
     arq_estado(d).write_text(json.dumps(st))
 
 
-# ---------- leitura da transcrição ----------
+# ---------- leitura da transcriçêo ----------
 def fim_transcricao(transcript, tamanho=2 << 20):
     try:
         tam = os.path.getsize(transcript)
@@ -128,8 +128,8 @@ def fim_transcricao(transcript, tamanho=2 << 20):
 
 
 def ponto_compactacao(janela):
-    """Onde o Claude Code compacta por TAMANHO: LONGRUN_TETO, senão CLAUDE_CODE_AUTO_COMPACT_WINDOW (documentado,
-    100 mil..janela), senão ~96,7% da janela (doc: "about 967K tokens on native 1M models")."""
+    """Onde o Claude Code compacta por TAMANHO: LONGRUN_TETO, senêo CLAUDE_CODE_AUTO_COMPACT_WINDOW (documentado,
+    100 mil..janela), senêo ~96,7% da janela (doc: "about 967K tokens on native 1M models")."""
     teto = env_int("LONGRUN_TETO", 0) or env_int("CLAUDE_CODE_AUTO_COMPACT_WINDOW", 0)
     if teto:
         return max(100_000, min(teto, janela))
@@ -137,7 +137,7 @@ def ponto_compactacao(janela):
 
 
 def uso_contexto(transcript):
-    """(tokens, janela efetiva) do último usage da transcrição; lê só o fim do arquivo."""
+    """(tokens, janela efetiva) do último usage da transcriçêo; lê só o fim do arquivo."""
     for janela_leitura in (2 << 20, 32 << 20):
         linhas, inteiro = fim_transcricao(transcript, janela_leitura)
         for ln in reversed(linhas):
@@ -168,9 +168,9 @@ COMANDO_LOCAL = ("<local-command-caveat>", "<local-command-stdout>", "<command-n
 
 
 def ultima_atividade(transcript):
-    """Hora (epoch) da última linha de TRABALHO (user/assistant) na transcrição; 0.0 se não houver.
-    Não usa a data do arquivo: o Claude Code acrescenta linhas sem carimbo (api-request-blob, cost-state)
-    depois da resposta (1.8.5). Também ignora linhas COM carimbo que não são trabalho: system/away_summary
+    """Hora (epoch) da última linha de TRABALHO (user/assistant) na transcriçêo; 0.0 se nêo houver.
+    Nêo usa a data do arquivo: o Claude Code acrescenta linhas sem carimbo (api-request-blob, cost-state)
+    depois da resposta (1.8.5). Também ignora linhas COM carimbo que nêo sêo trabalho: system/away_summary
     (gravado 3–12 min depois da resposta quando o usuário troca de foco) e comandos locais como /exit (1.8.6)."""
     linhas, _ = fim_transcricao(transcript)
     for ln in reversed(linhas):
@@ -192,7 +192,7 @@ def ultima_atividade(transcript):
 
 
 def ultima_resposta(transcript):
-    """Hora (epoch) da última mensagem do assistente na transcrição."""
+    """Hora (epoch) da última mensagem do assistente na transcriçêo."""
     linhas, _ = fim_transcricao(transcript)
     for ln in reversed(linhas):
         if b'"assistant"' not in ln:
@@ -210,7 +210,7 @@ RE_HIST = re.compile(r"handoffs/history/[A-Za-z0-9_.:+-]+\.md")
 
 
 def handoff_gravado(transcript, desde, raiz):
-    """Caminho do handoff gravado por ESTA sessão depois de `desde`, conferido no disco; None se não houver."""
+    """Caminho do handoff gravado por ESTA sessêo depois de `desde`, conferido no disco; None se nêo houver."""
     linhas, _ = fim_transcricao(transcript, 8 << 20)
     for ln in reversed(linhas):
         if (b"handoffs/history/" not in ln and b"handoff-grava" not in ln) or b'"tool_use"' not in ln:
@@ -247,23 +247,23 @@ def hora(epoch):
 HANDOFF = ("grave o handoff AGORA com a skill session-handoff (script handoff-grava.py, mesmo --assunto do índice), "
            "sem esperar o usuário pedir: o cache ainda está quente e ler o histórico sai barato. Depois avise em uma linha "
            "que gravou e continue o trabalho.")
-SEGUIR = (" Depois avise em uma linha e CONTINUE a tarefa que o usuário pediu até o fim: o handoff não encerra a sessão, "
-          "não pare no meio nem peça /clear agora. Só quando a tarefa terminar, sugira sessão nova + /prime.")
-HANDOFF_POS_COMPACT = ("O resumo da compactação guarda bem arquivos e passos recentes, mas não separa o confirmado do não "
-                       "verificado nem as decisões do usuário: se esta sessão gravou um handoff (handoffs/history/), releia-o "
-                       "agora junto com o resumo antes de agir. Se não gravou nenhum nos últimos 30 min, grave um com a skill "
+SEGUIR = (" Depois avise em uma linha e CONTINUE a tarefa que o usuário pediu até o fim: o handoff nêo encerra a sessêo, "
+          "nêo pare no meio nem peça /clear agora. Só quando a tarefa terminar, sugira sessêo nova + /prime.")
+HANDOFF_POS_COMPACT = ("O resumo da compactaçêo guarda bem arquivos e passos recentes, mas nêo separa o confirmado do nêo "
+                       "verificado nem as decisões do usuário: se esta sessêo gravou um handoff (handoffs/history/), releia-o "
+                       "agora junto com o resumo antes de agir. Se nêo gravou nenhum nos últimos 30 min, grave um com a skill "
                        "session-handoff e avise em uma linha. Depois continue a tarefa em curso.")
 
 
-PERGUNTAS = ("Qual é a tarefa atual e o critério de pronto?", "Qual foi a última decisão e por quê?",
-             "O que não pode mudar (restrição do usuário ou trava)?", "O que está pela metade?",
-             "Qual é a próxima ação, por quê, e ela precisa de aprovação?")
+PERGUNTAS = ("Qual é a tarefa atual e o critério de pronto?", "Qual foi a última decisêo e por quê?",
+             "O que nêo pode mudar (restriçêo do usuário ou trava)?", "O que está pela metade?",
+             "Qual é a próxima açêo, por quê, e ela precisa de aprovaçêo?")
 NOTA = pathlib.Path(__file__).resolve().parent / "nota-retomada.py"
 SECOES = ("## Perguntas-teste", "## Test questions")
 
 
 def snapshot_com_perguntas(raiz, olhar=20):
-    """Caminho relativo do snapshot mais novo (mtime) que tem a seção Perguntas-teste; None se não houver."""
+    """Caminho relativo do snapshot mais novo (mtime) que tem a seçêo Perguntas-teste; None se nêo houver."""
     if os.environ.get("LONGRUN_MEDIR", "1") == "0":
         return None
     hist = pathlib.Path(raiz) / "handoffs" / "history"
@@ -283,7 +283,7 @@ def snapshot_com_perguntas(raiz, olhar=20):
 
 def pedido_medir(d, raiz, modo, tok=0):
     """Texto que pede as 5 respostas de memória ANTES de abrir o handoff, e o registro da nota.
-    Só contra o handoff gravado por ESTA sessão (1.7.2): o mais novo do projeto pode ser de outra sessão, e medir
+    Só contra o handoff gravado por ESTA sessêo (1.7.2): o mais novo do projeto pode ser de outra sessêo, e medir
     a memória desta contra ele dá nota falsa."""
     if os.environ.get("LONGRUN_MEDIR", "1") == "0":
         return ""
@@ -298,14 +298,14 @@ def pedido_medir(d, raiz, modo, tok=0):
     cmd = (f"python3 {NOTA} --modo {modo} --respostas - --snapshot {rel} --raiz {raiz} "
            f"--sessao {d.get('session_id', '')}" + (f" --tokens {tok}" if tok else "")
            + " <<'FIM' (linhas '1. ...' a '5. ...') FIM")
-    return (f"MEDIÇÃO DE RETOMADA (modo {modo}): ANTES de abrir qualquer arquivo ou reler o handoff, responda de memória, "
-            f"uma linha cada, só com o que está no seu contexto agora ('não sei' vale): {perg} "
-            "Mande as 5 respostas direto para o script, que dá a nota pelas chaves do handoff (você não corrige): "
-            + cmd + " . Repita em uma linha a 'Nota da retomada' que o script imprimir e só então siga. ")
+    return (f"MEDIÇêO DE RETOMADA (modo {modo}): ANTES de abrir qualquer arquivo ou reler o handoff, responda de memória, "
+            f"uma linha cada, só com o que está no seu contexto agora ('nêo sei' vale): {perg} "
+            "Mande as 5 respostas direto para o script, que dá a nota pelas chaves do handoff (você nêo corrige): "
+            + cmd + " . Repita em uma linha a 'Nota da retomada' que o script imprimir e só entêo siga. ")
 
 
 def subiu_faixa(d, st):
-    """(nível novo, %, tokens, janela) quando o contexto entra numa faixa acima da última avisada; nível 0 se não."""
+    """(nível novo, %, tokens, janela) quando o contexto entra numa faixa acima da última avisada; nível 0 se nêo."""
     tok, janela = uso_contexto(d.get("transcript_path", ""))
     if not janela:
         return 0, 0, 0, 0
@@ -336,11 +336,11 @@ def conferir_handoff(d, st, raiz):
     st["eventos"] = 0
     if st.get("cobrancas", 0) >= MAX_COBRANCAS:
         st.pop("pedido", None)
-        return None, f"Atenção: o handoff pedido às {hora(st.get('pedido_h', time.time()))} NÃO foi gravado; peça /session-handoff antes de limpar."
+        return None, f"Atençêo: o handoff pedido às {hora(st.get('pedido_h', time.time()))} NêO foi gravado; peça /session-handoff antes de limpar."
     st["cobrancas"] = st.get("cobrancas", 0) + 1
     st["pedido_h"] = st.get("pedido_h", st["pedido"])
-    return ("O handoff pedido pelo hook às " + hora(st["pedido"]) + " AINDA NÃO FOI GRAVADO (nenhuma escrita nova em "
-            "handoffs/history/ nesta sessão). Assim que terminar a ação em curso, grave-o com a skill session-handoff "
+    return ("O handoff pedido pelo hook às " + hora(st["pedido"]) + " AINDA NêO FOI GRAVADO (nenhuma escrita nova em "
+            "handoffs/history/ nesta sessêo). Assim que terminar a açêo em curso, grave-o com a skill session-handoff "
             "e avise em uma linha."), None
 
 
@@ -348,8 +348,8 @@ def pausa(d, st):
     """Bloqueia UMA vez o primeiro envio depois de uma pausa maior que o cache, se o contexto for grande."""
     if d.get("hook_event_name") != "UserPromptSubmit":
         return None
-    # 1.10.7: aviso automático (fim de tarefa em segundo plano) e sessão headless (claude -p) não têm
-    # humano para reenviar — bloquear mata a sessão (continua ia-no-bolso, 13/11/2026, ficou sem publicar).
+    # 1.10.7: aviso automático (fim de tarefa em segundo plano) e sessêo headless (claude -p) nêo têm
+    # humano para reenviar — bloquear mata a sessêo (continua ia-no-bolso, 13/11/2026, ficou sem publicar).
     if str(d.get("prompt", "")).lstrip().startswith("<task-notification>"):
         return None
     if os.environ.get("CLAUDE_CODE_ENTRYPOINT", "").startswith("sdk"):
@@ -370,19 +370,19 @@ def pausa(d, st):
     auto = st.get("handoff_ocioso") or {}
     recente = auto.get("t", 0) >= ultima - 5
     if recente:
-        st["ocioso_avisado"] = auto["t"]  # o bloqueio já cita o handoff: a linha de aviso_ocioso não repete
+        st["ocioso_avisado"] = auto["t"]  # o bloqueio já cita o handoff: a linha de aviso_ocioso nêo repete
     feito = f" O handoff foi gravado sozinho às {hora(auto['t'])} ({auto.get('arquivo', '')})." if recente else ""
     meu = (auto.get("arquivo") if recente else None) or meu_handoff(t, raiz_de(d.get("cwd", "")))
     velho = auto.get("arquivo") if auto.get("t") and not recente else None
     if meu:
-        prime = f"(handoff desta sessão; outra sessão pode ter gravado um mais novo)\n/clear\n/prime {meu}"
+        prime = f"(handoff desta sessêo; outra sessêo pode ter gravado um mais novo)\n/clear\n/prime {meu}"
     elif velho:
         prime = (f"o handoff automático das {hora(auto['t'])} ({velho}) é ANTERIOR ao último trabalho: antes do /clear, "
-                 "peça para atualizar (skill session-handoff), senão o fim do trabalho se perde.")
+                 "peça para atualizar (skill session-handoff), senêo o fim do trabalho se perde.")
     else:
-        prime = ("NENHUM handoff desta sessão foi gravado: antes do /clear, peça para gravar "
-                 "(skill session-handoff), senão o /prime não terá o caminho deste trabalho.")
-    return (f"Sessão parada há {h}h{m:02d}: o cache venceu e esta mensagem vai reprocessar ~{tok // 1000} mil tokens "
+        prime = ("NENHUM handoff desta sessêo foi gravado: antes do /clear, peça para gravar "
+                 "(skill session-handoff), senêo o /prime nêo terá o caminho deste trabalho.")
+    return (f"Sessêo parada há {h}h{m:02d}: o cache venceu e esta mensagem vai reprocessar ~{tok // 1000} mil tokens "
             f"do seu limite.{feito} Para continuar aqui, reenvie a mensagem. Para começar limpo: {prime}")
 
 
@@ -390,8 +390,8 @@ RE_SNAP = re.compile(rb"snapshot: (handoffs/history/[A-Za-z0-9_.:+-]+\.md)")
 
 
 def meu_handoff(transcript, raiz):
-    """Último snapshot gravado por ESTA sessão (linha 'snapshot: …' do handoff-grava.py na transcrição) que ainda
-    existe no disco; None se não houver. Não usa o mais novo do projeto: outra sessão pode ter gravado depois."""
+    """Último snapshot gravado por ESTA sessêo (linha 'snapshot: …' do handoff-grava.py na transcriçêo) que ainda
+    existe no disco; None se nêo houver. Nêo usa o mais novo do projeto: outra sessêo pode ter gravado depois."""
     if not raiz:
         return None
     linhas, _ = fim_transcricao(transcript, 8 << 20)
@@ -419,7 +419,7 @@ RE_CARIMBO = re.compile(r"^(\d{4}-\d{2}-\d{2}T\d{6}Z)")
 
 
 def indice_abertos(raiz):
-    """[(slug, caminho, quando)] do índice do latest.md (handoff-grava.py); [] se não houver índice."""
+    """[(slug, caminho, quando)] do índice do latest.md (handoff-grava.py); [] se nêo houver índice."""
     h = pathlib.Path(raiz) / "handoffs"
     try:
         txt = (h / "latest.md").read_text(encoding="utf-8")
@@ -427,7 +427,7 @@ def indice_abertos(raiz):
         txt = ""
     if "<!-- handoff-indice:inicio -->" in txt:
         bloco = txt.split("<!-- handoff-indice:inicio -->", 1)[1].split("<!-- handoff-indice:fim -->", 1)[0]
-    else:  # latest.md sobrescrito por sessão com a skill antiga: o índice fica no indice.txt
+    else:  # latest.md sobrescrito por sessêo com a skill antiga: o índice fica no indice.txt
         try:
             bloco = (h / "indice.txt").read_text(encoding="utf-8")
         except OSError:
@@ -436,7 +436,7 @@ def indice_abertos(raiz):
 
 
 def carimbos_falsos(raiz, folga=600):
-    """Snapshots cujo nome diz uma hora POSTERIOR à gravação (carimbo inventado). Nome anterior é normal
+    """Snapshots cujo nome diz uma hora POSTERIOR à gravaçêo (carimbo inventado). Nome anterior é normal
     (clone/checkout renova o mtime)."""
     ruins = []
     for p in (pathlib.Path(raiz) / "handoffs" / "history").glob("*.md"):
@@ -456,22 +456,22 @@ def carimbos_falsos(raiz, folga=600):
 def ao_limpar(d, raiz):
     abertos = indice_abertos(raiz)
     falsos = carimbos_falsos(raiz)
-    aviso = (f" Atenção: carimbo no nome posterior à gravação (inventado) em {', '.join(falsos)}; "
-             "não confie na ordem pelo nome.") if falsos else ""
+    aviso = (f" Atençêo: carimbo no nome posterior à gravaçêo (inventado) em {', '.join(falsos)}; "
+             "nêo confie na ordem pelo nome.") if falsos else ""
     if abertos:
         lista = "; ".join(f"{s} → {c} ({q})" for s, c, q in abertos)
-        texto = (f"Sessão limpa. Trabalhos abertos neste projeto (índice do handoffs/latest.md): {lista}. "
+        texto = (f"Sessêo limpa. Trabalhos abertos neste projeto (índice do handoffs/latest.md): {lista}. "
                  "Outras sessões podem estar trabalhando no mesmo projeto. Se o primeiro pedido do usuário continuar "
-                 "um deles, leia-o com a skill prime antes de agir; não retome publicação, envio ou deploy por "
+                 "um deles, leia-o com a skill prime antes de agir; nêo retome publicaçêo, envio ou deploy por "
                  "conta própria." + aviso)
     else:
         p = ultimo_handoff(raiz)
         if not p:
             return
-        texto = (f"Sessão limpa. Último handoff deste projeto: {p.relative_to(raiz)} (gravado em "
+        texto = (f"Sessêo limpa. Último handoff deste projeto: {p.relative_to(raiz)} (gravado em "
                  f"{time.strftime('%d/%m %H:%M', time.localtime(p.stat().st_mtime))}; outras sessões podem gravar "
                  "no mesmo projeto). Se o primeiro pedido do usuário continuar aquele trabalho, leia-o com a skill "
-                 "prime antes de agir; não retome publicação, envio ou deploy por conta própria." + aviso)
+                 "prime antes de agir; nêo retome publicaçêo, envio ou deploy por conta própria." + aviso)
     rel = snapshot_com_perguntas(raiz)
     if rel:
         texto += (f" Se rodar o prime sobre um handoff com Perguntas-teste (o mais novo é {rel}), registre a nota do passo "
@@ -482,7 +482,7 @@ def ao_limpar(d, raiz):
 
 
 def continuo(d, st, raiz):
-    """Stop: pede UMA atualização do handoff com o cache quente; None se não for hora."""
+    """Stop: pede UMA atualizaçêo do handoff com o cache quente; None se nêo for hora."""
     minimo = env_int("LONGRUN_CONTINUO_TOKENS", 0)
     if not minimo or d.get("stop_hook_active") or not (pathlib.Path(raiz) / "handoffs").is_dir():
         return None
@@ -496,7 +496,7 @@ def continuo(d, st, raiz):
         return None
     st["continuo"] = agora
     pedir_handoff(st, raiz)  # a conferência confirma nos próximos eventos
-    return (f"Handoff contínuo: contexto em {tok // 1000} mil tokens e nenhum handoff desta sessão nos últimos "
+    return (f"Handoff contínuo: contexto em {tok // 1000} mil tokens e nenhum handoff desta sessêo nos últimos "
             f"{intervalo // 60} min. Atualize o handoff com a skill session-handoff "
             "(script handoff-grava.py, mesmo --assunto do índice do latest.md): com o cache quente sai barato. "
             "Se você só parou para esperar algo ou terminou a tarefa, termine com uma linha \"Handoff atualizado: <arquivo>\". "
@@ -523,13 +523,13 @@ COBERTURA_MIN = 5  # handoff gravado até 5 min antes da última resposta conta 
 def decidir_ocioso(agora, ultimo_stop, atividade, tok, minimo, ja_tem_handoff, cache_min=55, folga=60):
     """(gravar?, motivo). Pura: o agendamento acorda 45 min depois do último Stop e decide."""
     if atividade > ultimo_stop + folga:
-        return False, "a sessão andou depois da última resposta"
+        return False, "a sessêo andou depois da última resposta"
     if agora - ultimo_stop > cache_min * 60:
         return False, "o cache já venceu"
     if tok < minimo:
         return False, "contexto pequeno"
     if ja_tem_handoff:
-        return False, "já há handoff recente desta sessão"
+        return False, "já há handoff recente desta sessêo"
     return True, "parada, sem handoff recente e com cache quente"
 
 
@@ -551,7 +551,7 @@ def agendar(unidade, minutos, cmd):
 
 
 def agendar_ocioso(d, st, raiz):
-    """Stop: agenda a conferência de ociosidade (substitui a anterior desta sessão)."""
+    """Stop: agenda a conferência de ociosidade (substitui a anterior desta sessêo)."""
     minimo = env_int("LONGRUN_OCIOSO_TOKENS", 200_000)
     if os.environ.get("LONGRUN_HEADLESS") or not minimo or not (pathlib.Path(raiz) / "handoffs").is_dir():
         return
@@ -579,10 +579,10 @@ def modelo_da_sessao(transcript):
     return ""
 
 
-PROMPT_OCIOSO = ("A sessão ficou parada {min} min. TAREFA ÚNICA: grave o handoff desta sessão com a skill session-handoff, "
-                 "rodando python3 {grava} --assunto <o mesmo assunto que esta sessão já usou; veja o índice em "
-                 "handoffs/latest.md> com o corpo pelo stdin (heredoc). Não continue nenhuma outra tarefa, não edite outros "
-                 "arquivos, não faça push, não envie mensagens nem chame APIs. No fim responda só: Handoff atualizado: <arquivo>.")
+PROMPT_OCIOSO = ("A sessêo ficou parada {min} min. TAREFA ÚNICA: grave o handoff desta sessêo com a skill session-handoff, "
+                 "rodando python3 {grava} --assunto <o mesmo assunto que esta sessêo já usou; veja o índice em "
+                 "handoffs/latest.md> com o corpo pelo stdin (heredoc). Nêo continue nenhuma outra tarefa, nêo edite outros "
+                 "arquivos, nêo faça push, nêo envie mensagens nem chame APIs. No fim responda só: Handoff atualizado: <arquivo>.")
 
 
 def modo_ocioso(sid, transcript, cwd, ultimo_stop):
@@ -592,7 +592,7 @@ def modo_ocioso(sid, transcript, cwd, ultimo_stop):
     if st.get("ultimo_stop", 0) > ultimo_stop + 1:
         return log_ocioso(f"{sid[:8]} agendamento velho, ignorado")
     if not os.path.exists(transcript):
-        return log_ocioso(f"{sid[:8]} transcrição sumiu")
+        return log_ocioso(f"{sid[:8]} transcriçêo sumiu")
     atividade = ultima_atividade(transcript) or os.path.getmtime(transcript)
     tok, _ = uso_contexto(transcript)
     # Só cobre o handoff gravado no FIM do trabalho (até 5 min antes da última resposta). Antes era
@@ -653,14 +653,14 @@ def pos_compact(d, st, raiz, extra_base):
         pedir_handoff(st, raiz)  # com handoff recente basta relê-lo; sem, a conferência cobra
     n = st["compactacoes"]
     if n >= 3:
-        return (extra_base + f" Esta é a {n}ª compactação desta sessão: depois do handoff, continue a tarefa em curso; "
-                "quando ela terminar, sugira ao usuário sessão nova (/clear + /prime), porque cada resumo perde detalhe."), \
-            f"{n}ª compactação: ao fim da tarefa, hora de /clear + /prime."
+        return (extra_base + f" Esta é a {n}ª compactaçêo desta sessêo: depois do handoff, continue a tarefa em curso; "
+                "quando ela terminar, sugira ao usuário sessêo nova (/clear + /prime), porque cada resumo perde detalhe."), \
+            f"{n}ª compactaçêo: ao fim da tarefa, hora de /clear + /prime."
     return extra_base, None
 
 
 def medir_pausa(d, st, raiz):
-    """No reenvio que passa pelo bloqueio da pausa: pede a medição (modo continuada) uma vez por pausa."""
+    """No reenvio que passa pelo bloqueio da pausa: pede a mediçêo (modo continuada) uma vez por pausa."""
     lib = st.get("pausa_liberada")
     if d.get("hook_event_name") != "UserPromptSubmit" or not lib or st.get("pausa_medida") == lib:
         return ""
@@ -670,7 +670,7 @@ def medir_pausa(d, st, raiz):
 
 def aviso_ocioso(d, st, raiz):
     """Linha visível (sem bloquear) na 1ª mensagem depois de um handoff gravado sozinho por ociosidade, para quem
-    volta antes de 1 h (o bloqueio da pausa não aparece): diz quando foi e deixa /clear + /prime <arquivo> pronto."""
+    volta antes de 1 h (o bloqueio da pausa nêo aparece): diz quando foi e deixa /clear + /prime <arquivo> pronto."""
     if d.get("hook_event_name") != "UserPromptSubmit":
         return None
     auto = st.get("handoff_ocioso") or {}
@@ -680,7 +680,7 @@ def aviso_ocioso(d, st, raiz):
     st["ocioso_avisado"] = t
     if not (pathlib.Path(raiz) / rel).is_file():
         return None
-    return (f"Handoff gravado sozinho às {hora(t)} enquanto a sessão estava parada. Para seguir aqui, nada a fazer; "
+    return (f"Handoff gravado sozinho às {hora(t)} enquanto a sessêo estava parada. Para seguir aqui, nada a fazer; "
             f"para recomeçar limpo:\n/clear\n/prime {rel}")
 
 
@@ -689,7 +689,7 @@ def juntar(*partes):
 
 
 def sem_longrun(d, ev, st, raiz):
-    """Sessão comum: handoff nas faixas 2 e 3 e depois de compactar, com conferência."""
+    """Sessêo comum: handoff nas faixas 2 e 3 e depois de compactar, com conferência."""
     if ev == "SessionStart":
         if d.get("source") == "compact":
             ctx, aviso = pos_compact(d, st, raiz, HANDOFF_POS_COMPACT)
@@ -712,14 +712,14 @@ def sem_longrun(d, ev, st, raiz):
     nivel, pct, tok, janela = subiu_faixa(d, st)
     if nivel >= 2:
         pedir_handoff(st, raiz)
-        medida = f"Contexto em {pct:.0f}% do ponto de compactação ({tok // 1000} mil de {janela // 1000} mil tokens)."
+        medida = f"Contexto em {pct:.0f}% do ponto de compactaçêo ({tok // 1000} mil de {janela // 1000} mil tokens)."
         if nivel == 2:
-            ctx = f"{medida} Terminada a ação em curso, " + HANDOFF
+            ctx = f"{medida} Terminada a açêo em curso, " + HANDOFF
         else:
             ctx = (f"{medida} " + HANDOFF.replace(" Depois avise em uma linha que gravou e continue o trabalho.", "") + SEGUIR)
         ctx = juntar(medir, ctx)
         salvar(d, st)
-        emitir(ev, ctx, juntar(aviso_o, f"Contexto em {pct:.0f}% do ponto de compactação: o agente vai gravar o handoff."))
+        emitir(ev, ctx, juntar(aviso_o, f"Contexto em {pct:.0f}% do ponto de compactaçêo: o agente vai gravar o handoff."))
     salvar(d, st)
     emitir(ev, ctx_c, aviso_c)
 
@@ -754,8 +754,8 @@ def main():
     lista = ", ".join(pastas)
 
     if ev == "PreCompact":
-        saida({"systemMessage": f"Execução longa ativa ({lista}): a compactação vai resumir o histórico. "
-                                "Garanta que state.md, progress.md e canal.md estão atualizados."})
+        saida({"systemMessage": f"Execuçêo longa ativa ({lista}): a compactaçêo vai resumir o histórico. "
+                                "Garanta que state.md, progress.md e canal.md estêo atualizados."})
 
     if ev == "SessionStart":
         extra, aviso = ("", None)
@@ -765,8 +765,8 @@ def main():
             medir = pedido_medir(d, raiz, "compactada")
         else:
             medir = pedido_medir(d, raiz, "retomada", uso_contexto(d.get("transcript_path", ""))[0])
-        emitir(ev, medir + f"EXECUÇÃO LONGA ATIVA neste projeto ({lista}). O contexto foi compactado ou a sessão foi retomada: "
-               "antes de qualquer ação, releia goal.md → state.md → plan.md → canal.md e as últimas linhas de "
+        emitir(ev, medir + f"EXECUÇêO LONGA ATIVA neste projeto ({lista}). O contexto foi compactado ou a sessêo foi retomada: "
+               "antes de qualquer açêo, releia goal.md → state.md → plan.md → canal.md e as últimas linhas de "
                "progress.md e failures.md dessa pasta, e continue do primeiro item pendente sem reabrir o que já está feito."
                + extra, aviso)
         return
@@ -792,17 +792,17 @@ def main():
     salvar(d, st)
 
     canal = " e ".join(f"{p}/canal.md" for p in pastas)
-    medida = f"Contexto em {pct:.0f}% do ponto de compactação ({tok // 1000} mil de {janela // 1000} mil tokens)."
+    medida = f"Contexto em {pct:.0f}% do ponto de compactaçêo ({tok // 1000} mil de {janela // 1000} mil tokens)."
     msgs = {
         1: (f"{medida} FAIXA 1 de 3: antes de seguir, acrescente em {canal} o que você precisaria se o histórico "
-            "sumisse agora — fatos descobertos, aprendizados, glossário, armadilhas, onde estão as coisas. Só acrescentar. "
+            "sumisse agora — fatos descobertos, aprendizados, glossário, armadilhas, onde estêo as coisas. Só acrescentar. "
             "Depois continue o trabalho normalmente.", None),
         2: (f"{medida} FAIXA 2 de 3: atualize state.md, progress.md e {canal}; termine a unidade de trabalho atual "
             "e grave o handoff agora (skill session-handoff, sem esperar pedido); depois avise o usuário que é hora de rodar /compact (compactar cedo resume melhor do que o automático perto do limite).",
-            f"Execução longa em {pct:.0f}% do ponto de compactação: hora de /compact (o agente foi avisado)."),
-        3: (f"{medida} FAIXA 3 de 3: não abra trabalho novo. Atualize state.md, progress.md e {canal} e peça ao usuário: "
-            "/session-handoff, sessão nova e /prime (ou releitura da pasta longrun/) ao fim da unidade em curso, sem largá-la no meio. Sem humano por perto, siga só até o próximo checkpoint.",
-            f"Execução longa em {pct:.0f}% do ponto de compactação: hora de /session-handoff + sessão nova + /prime."),
+            f"Execuçêo longa em {pct:.0f}% do ponto de compactaçêo: hora de /compact (o agente foi avisado)."),
+        3: (f"{medida} FAIXA 3 de 3: nêo abra trabalho novo. Atualize state.md, progress.md e {canal} e peça ao usuário: "
+            "/session-handoff, sessêo nova e /prime (ou releitura da pasta longrun/) ao fim da unidade em curso, sem largá-la no meio. Sem humano por perto, siga só até o próximo checkpoint.",
+            f"Execuçêo longa em {pct:.0f}% do ponto de compactaçêo: hora de /session-handoff + sessêo nova + /prime."),
     }
     ctx, aviso = msgs[min(nivel, 3)]
     emitir(ev, juntar(medir, ctx), juntar(aviso_o, aviso))

@@ -45,7 +45,7 @@ def main():
                 linhas.append((u.get("cache_read_input_tokens", 0), u.get("cache_creation_input_tokens", 0)))
                 break
     if not linhas:
-        print("nenhuma sessão no período"); return
+        print("nenhuma sessêo no período"); return
     lido = [x for x, _ in linhas]; grav = [y for _, y in linhas]
     pct = [x / (x + y) for x, y in linhas if x + y]
     print(f"sessões {len(linhas)} | lido med {st.median(lido)/1000:.1f} mil | gravado med {st.median(grav)/1000:.1f} mil | "
