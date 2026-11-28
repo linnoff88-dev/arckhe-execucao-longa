@@ -10,7 +10,7 @@ Formato: `- AAAA-MM-DD HH:MM · fato|aprendizado|glossário|armadilha · texto`
 - 2026-10-01 20:40 · armadilha · SQLite FTS5: texto do usuário vai direto no MATCH e quebra com `-`, `"`, `:`; quotar cada termo. Para achar "migracao" em "migraçêo": tokenizer `unicode61 remove_diacritics 2`.
 - 2026-10-01 20:40 · armadilha · `codex exec` sem `< /dev/null` trava; `pkill -f` com o padrêo no mesmo comando mata o próprio shell (FALHAS.md).
 - 2026-10-01 20:40 · aprendizado · O aviso de faixa chega uma chamada de ferramenta depois (transcriçêo gravada com atraso). Testes do piloto anterior: oráculo calculado à parte antes de rodar o agente.
-- 2026-10-01 20:40 · onde · Índice: `~/.local/share/execucao-longa/recall.db` (env RECALL_DB). Sessões arquivadas: `~/.local/share/execucao-longa/arquivo/<fonte>/...jsonl.gz`.
+- 2026-10-01 20:40 · onde · Índice: `~/.local/share/arckhe-execucao-longa/recall.db` (env RECALL_DB). Sessões arquivadas: `~/.local/share/arckhe-execucao-longa/arquivo/<fonte>/...jsonl.gz`.
 
 - 2026-10-01 20:48:17 -0300 · fato · Validaçêo final: rápido 14 passed, completo 15 passed sem skips, regressêo 12 passed. Teste real usa banco temporário. JSON válido sem newline também é indexado.
 - 2026-10-01 20:48:17 -0300 · armadilha · Neste shell usar python3: python nêo existe. Registro do limite mantido em failures.md; hub LIMITES.md fica fora do escopo e da área gravável autorizada.

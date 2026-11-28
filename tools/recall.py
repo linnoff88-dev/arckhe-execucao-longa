@@ -193,7 +193,7 @@ def main(argv=None):
     idx = sub.add_parser('indexar', help='Indexar transcrições locais')
     idx.add_argument('--codex', default='~/.codex/sessions')
     idx.add_argument('--claude', default='~/.claude/projects')
-    idx.add_argument('--arquivo', default='~/.local/share/execucao-longa/arquivo')
+    idx.add_argument('--arquivo', default='~/.local/share/arckhe-execucao-longa/arquivo')
     search = sub.add_parser('buscar', help='Buscar termos no índice')
     search.add_argument('termos', nargs='+')
     search.add_argument('--projeto')
@@ -205,7 +205,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.comando == 'buscar' and args.n < 0:
         parser.error('-n deve ser maior ou igual a zero')
-    db = Path(os.environ.get('RECALL_DB', '~/.local/share/execucao-longa/recall.db')).expanduser().resolve()
+    db = Path(os.environ.get('RECALL_DB', '~/.local/share/arckhe-execucao-longa/recall.db')).expanduser().resolve()
     try:
         (indexar if args.comando == 'indexar' else buscar)(db, args)
     except (OSError, sqlite3.Error, ValueError, EOFError) as exc:

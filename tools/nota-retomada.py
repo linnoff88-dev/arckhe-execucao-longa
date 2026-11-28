@@ -23,12 +23,12 @@ Erro com a fonte da pergunta alterada depois do handoff (handoff-grava.py --conf
 (o handoff envelheceu); erro com a fonte igual = "nêo recuperou" (a retomada perdeu a informaçêo).
 As respostas ficam gravadas no registro, para auditar depois.
 
-Registro: uma linha JSON por mediçêo em ~/.local/state/execucao-longa/notas.jsonl (LONGRUN_NOTAS muda).
+Registro: uma linha JSON por mediçêo em ~/.local/state/arckhe-execucao-longa/notas.jsonl (LONGRUN_NOTAS muda).
 """
 import argparse, json, os, pathlib, re, statistics, subprocess, sys, time, unicodedata
 
 MODOS = ("compactada", "retomada", "continuada", "prime")
-ARQ = pathlib.Path(os.environ.get("LONGRUN_NOTAS", pathlib.Path.home() / ".local/state/execucao-longa/notas.jsonl"))
+ARQ = pathlib.Path(os.environ.get("LONGRUN_NOTAS", pathlib.Path.home() / ".local/state/arckhe-execucao-longa/notas.jsonl"))
 SECOES = ("## Perguntas-teste", "## Test questions", "## Preguntas de control")
 ITEM = re.compile(r"^\s*(\d)[.)]\s+(.*)$")
 CHAVE = re.compile(r"\s[—-]\s*(?:chave|key|clave):\s*(.+)$", re.I)

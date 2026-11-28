@@ -2,7 +2,7 @@
 """Higiene de sessões (F6): comprime JSONL antigos do Codex e do Claude Code num arquivo morto.
 
 Padrêo é SÓ RELATÓRIO. Com --aplicar: cada sessêo elegível vira
-~/.local/share/execucao-longa/arquivo/<fonte>/<caminho relativo>.jsonl.gz; o original só é
+~/.local/share/arckhe-execucao-longa/arquivo/<fonte>/<caminho relativo>.jsonl.gz; o original só é
 apagado depois de conferir que o .gz descomprime para os mesmos bytes (sha256).
 --restaurar <arquivo.gz> devolve a sessêo ao lugar original.
 
@@ -15,7 +15,7 @@ import argparse, gzip, hashlib, pathlib, re, shutil, sys, time
 
 HOME = pathlib.Path.home()
 FONTES = {"codex": HOME / ".codex/sessions", "claude": HOME / ".claude/projects"}
-DESTINO = HOME / ".local/share/execucao-longa/arquivo"
+DESTINO = HOME / ".local/share/arckhe-execucao-longa/arquivo"
 
 
 def projetos_ativos():

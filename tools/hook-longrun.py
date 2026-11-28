@@ -60,7 +60,7 @@ import datetime, json, os, pathlib, re, subprocess, sys, time
 
 VERSAO = "1.10.7"
 
-ESTADO = pathlib.Path(os.environ.get("LONGRUN_ESTADO", pathlib.Path.home() / ".local/state/execucao-longa/faixas"))
+ESTADO = pathlib.Path(os.environ.get("LONGRUN_ESTADO", pathlib.Path.home() / ".local/state/arckhe-execucao-longa/faixas"))
 COBRAR_APOS = 8      # eventos sem handoff antes de cobrar de novo
 MAX_COBRANCAS = 2
 

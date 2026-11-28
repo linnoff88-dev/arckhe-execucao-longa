@@ -239,11 +239,11 @@ scripts/sync-skills.sh install prime --all --apply --replace</pre>
   <div class="step"><div class="b">1</div><div>
     <h3>Cree la carpeta de estado de la ejecución</h3>
     <p>Una carpeta por ejecución, con siete archivos (los seis de estado + canal.md).</p>
-<pre><span class="k">execucao-longa/tools/novo-longrun.sh</span> . meu-objetivo   <span class="c"># crea la carpeta con los siete archivos y fecha el goal.md</span>
+<pre><span class="k">arckhe-execucao-longa/tools/novo-longrun.sh</span> . meu-objetivo   <span class="c"># crea la carpeta con los siete archivos y fecha el goal.md</span>
 
 <span class="c"># o a mano:</span>
 <span class="k">mkdir -p</span> longrun/2026-10-01-meu-objetivo
-<span class="k">cp</span> execucao-longa/templates/{goal,plan,state,progress,failures,decisions,canal}.md \
+<span class="k">cp</span> arckhe-execucao-longa/templates/{goal,plan,state,progress,failures,decisions,canal}.md \
    longrun/2026-10-01-meu-objetivo/</pre>
   </div></div>
 
@@ -279,15 +279,15 @@ scripts/sync-skills.sh install prime --all --apply --replace</pre>
     <h3>Sin interfaz: el loop headless</h3>
     <p>Cada ciclo es un <code>codex exec</code> con stdin cerrado, timeout, tope de memoria y flock. Quien decide seguir es el test: el loop revierte cambios en tests protegidos, hace commit de checkpoint y se detiene por estancamiento.</p>
 <pre><span class="c"># loop.env + prompt.md na pasta (copie de longrun/2026-10-01-medir-sessao/)</span>
-<span class="k">execucao-longa/tools/loop-longrun.sh</span> longrun/2026-10-01-meu-objetivo
+<span class="k">arckhe-execucao-longa/tools/loop-longrun.sh</span> longrun/2026-10-01-meu-objetivo
 <span class="c"># se detiene solo: CONCLUIDO, 3 ciclos sin avance o tope de ciclos</span></pre>
   </div></div>
 
   <div class="step"><div class="b">6</div><div>
     <h3>Cierre y mida</h3>
     <p>Compruebe usted mismo (corra el test final, mire el hash de los tests) y registre en progress.md lo que muestra <code>medir-sessao.py</code>: duración, compactaciones, tokens, caché y salida de herramientas.</p>
-<pre><span class="k">python3</span> execucao-longa/tools/medir-sessao.py &lt;sessêo.jsonl&gt;              <span class="c"># resumen: duración, compactaciones, caché</span>
-<span class="k">python3</span> execucao-longa/tools/medir-sessao.py &lt;sessêo.jsonl&gt; --json --por-turno  <span class="c"># curva por turno</span></pre>
+<pre><span class="k">python3</span> arckhe-execucao-longa/tools/medir-sessao.py &lt;sessêo.jsonl&gt;              <span class="c"># resumen: duración, compactaciones, caché</span>
+<span class="k">python3</span> arckhe-execucao-longa/tools/medir-sessao.py &lt;sessêo.jsonl&gt; --json --por-turno  <span class="c"># curva por turno</span></pre>
   </div></div>
 </div></section>
 
@@ -300,7 +300,7 @@ scripts/sync-skills.sh install prime --all --apply --replace</pre>
     <div class="card"><h3>2A · Interactivo — usted acompaña</h3><ol style="margin:8px 0 0;padding-left:20px;line-height:1.7"><li><code>tools/novo-longrun.sh &lt;proyecto&gt; &lt;slug&gt;</code></li><li>Escriba el <code>goal.md</code> con criterios nivel 3.</li><li><code>/goal</code> en Codex o Claude Code con el prompt de <code>templates/</code>.</li><li>El hook pide releer el estado tras compactar o retomar; el vigía avisa si se traba.</li><li>Al final: <code>medir-sessao.py</code> y anótelo en <code>progress.md</code>.</li></ol></div>
     <div class="card"><h3>2B · Headless — corre solo</h3><ol style="margin:8px 0 0;padding-left:20px;line-height:1.7"><li><code>tools/novo-longrun.sh &lt;proyecto&gt; &lt;slug&gt;</code></li><li><code>goal.md</code> + tests congelados (el test es el juez).</li><li><code>prompt.md</code> + <code>loop.env</code> — copie del ejemplo <code>longrun/2026-10-01-medir-sessao/</code>.</li><li><code>tools/loop-longrun.sh &lt;carpeta&gt;</code> (en tmux o en segundo plano).</li><li>Se detiene solo: concluido, estancamiento o tope. Verifique aparte y mida.</li></ol></div>
   </div>
-  <div class="card" style="margin-top:18px"><h3>Mantenimiento</h3><p>Para encontrar algo dicho en cualquier sesión (Codex o Claude): <code>recall "término" --projeto X --desde AAAA-MM-DD</code>. Las alertas del vigía quedan en <code>~/.local/state/execucao-longa/alertas.log</code> (y en notify-send). <code>tools/arquivar-sessoes.py</code> muestra cuánto espacio ocupan las sesiones antiguas; <code>--aplicar</code> las comprime y <code>--restaurar</code> devuelve una. Ejemplo completo de ejecución: <code>longrun/2026-10-01-medir-sessao/</code>.</p></div>
+  <div class="card" style="margin-top:18px"><h3>Mantenimiento</h3><p>Para encontrar algo dicho en cualquier sesión (Codex o Claude): <code>recall "término" --projeto X --desde AAAA-MM-DD</code>. Las alertas del vigía quedan en <code>~/.local/state/arckhe-execucao-longa/alertas.log</code> (y en notify-send). <code>tools/arquivar-sessoes.py</code> muestra cuánto espacio ocupan las sesiones antiguas; <code>--aplicar</code> las comprime y <code>--restaurar</code> devuelve una. Ejemplo completo de ejecución: <code>longrun/2026-10-01-medir-sessao/</code>.</p></div>
 </div></section>
 
 <section id="criterios"><div class="wrap">
@@ -330,13 +330,13 @@ scripts/sync-skills.sh install prime --all --apply --replace</pre>
 <section id="contexto"><div class="wrap">
   <span class="chip">Sesiones largas · cuidados</span>
   <h2>Deterioro de contexto, caché y modo cola</h2>
-  <p class="sub">El <code>/goal</code> funciona, pero las sesiones con muchas compactaciones pierden el hilo. Detalles y fuentes en <a href="https://github.com/linnoff88-dev/execucao-longa/blob/main/docs/pesquisa-goal-contexto-fila-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-goal-contexto-fila-2026-10.md</a> (en portugués).</p>
+  <p class="sub">El <code>/goal</code> funciona, pero las sesiones con muchas compactaciones pierden el hilo. Detalles y fuentes en <a href="https://github.com/linnoff88-dev/arckhe-execucao-longa/blob/main/docs/pesquisa-goal-contexto-fila-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-goal-contexto-fila-2026-10.md</a> (en portugués).</p>
   <div class="grid g2">
     <div class="card"><h3>🧠 ¿El /goal se deteriora?</h3><p>No es el <code>/goal</code>, es la compactación repetida. El objetivo sobrevive, pero se pierde "qué está hecho / qué falta": el agente repite "voy a terminar y hacer commit", reabre trabajo y no converge (issue openai/codex #34095).</p></div>
     <div class="card"><h3>🛡️ Cómo evitarlo</h3><p>Franjas de contexto, antes de la automática (~90–95%): <b>~50%</b> → anotar en <code>canal.md</code> hechos, aprendizajes y trampas; <b>~70%</b> → actualizar el estado y correr <code>/compact</code>; <b>~85% o 3.ª compactación</b> → <code>/session-handoff</code>, sesión nueva y <code>/prime</code>. En Claude Code un hook mide el % y avisa al agente una vez por franja. Un goal por funcionalidad.</p></div>
     <div class="card"><h3>⏱️ Caché entre ciclos</h3><p>Si el orquestador duerme entre ciclos, despiértalo antes de que expire la caché: OpenAI 30 min (cada ~25), Claude 1 h (~55). Perder la caché cuesta de 12,5x a 25x. Despertar solo para mantener la caché compensa si hay trabajo en las próximas horas.</p></div>
     <div class="card"><h3>📋 Modo cola</h3><p>Un backlog que crece: el orquestador toma la siguiente tarea, la despacha en una sesión corta, la verifica y la cierra. Se detiene cuando no hay tareas abiertas (patrón Symphony de OpenAI, sobre Linear). Empieza con una cola local en archivos.</p></div>
-    <div class="card"><h3>🔎 Memoria entre sesiones</h3><p>claude-mem funciona y sirve para recordar lo que ya se hizo en un proyecto, pero solo cubre Claude Code y guarda resúmenes, no lo que se dijo. Para buscar palabra por palabra en todo (Codex y Claude), use <code>recall "término"</code> (índice SQLite FTS5, F8). La limpieza con respaldo (F9) vació la cola antigua y cerró las sesiones trabadas. Análisis en <a href="https://github.com/linnoff88-dev/execucao-longa/blob/main/docs/pesquisa-memoria-claude-mem-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-memoria-claude-mem-2026-10.md</a> (en portugués).</p></div>
+    <div class="card"><h3>🔎 Memoria entre sesiones</h3><p>claude-mem funciona y sirve para recordar lo que ya se hizo en un proyecto, pero solo cubre Claude Code y guarda resúmenes, no lo que se dijo. Para buscar palabra por palabra en todo (Codex y Claude), use <code>recall "término"</code> (índice SQLite FTS5, F8). La limpieza con respaldo (F9) vació la cola antigua y cerró las sesiones trabadas. Análisis en <a href="https://github.com/linnoff88-dev/arckhe-execucao-longa/blob/main/docs/pesquisa-memoria-claude-mem-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-memoria-claude-mem-2026-10.md</a> (en portugués).</p></div>
   </div>
   <div class="card" style="margin-top:18px"><h3>Reglas del modo cola</h3>
     <ul style="margin:8px 0 0;padding-left:20px;line-height:1.7">
@@ -351,7 +351,7 @@ scripts/sync-skills.sh install prime --all --apply --replace</pre>
 <section id="novidades"><div class="wrap">
   <span class="chip">Investigación · jul–oct/2026</span>
   <h2>Qué cambió y qué es mito</h2>
-  <p class="sub">Resumen de la investigación con fuentes en <a href="https://github.com/linnoff88-dev/execucao-longa/blob/main/docs/pesquisa-web-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-web-2026-10.md</a> (en portugués).</p>
+  <p class="sub">Resumen de la investigación con fuentes en <a href="https://github.com/linnoff88-dev/arckhe-execucao-longa/blob/main/docs/pesquisa-web-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-web-2026-10.md</a> (en portugués).</p>
   <div class="grid g2">
     <div class="card"><h3>✅ Confirmado</h3><p><code>/goal</code>, <code>/compact</code>, <code>/resume</code> y <code>/fork</code> existen en Codex (docs oficiales). Los goals se reanudan tras el límite de uso (20/07) y tras el reinicio del daemon (17/09). Claude Code tiene <code>/goal</code> desde may/2026, con evaluador después de cada turno.</p></div>
     <div class="card"><h3>🆕 Nuevos modelos</h3><p>GPT-6 Astra (03/09) mantiene notas entre ventanas de contexto. Claude Opus 5.5 (22/09) tiene 1M de contexto y lectura de caché a US$0,20/MTok.</p></div>
@@ -373,7 +373,7 @@ scripts/sync-skills.sh install prime --all --apply --replace</pre>
 <section id="roadmap"><div class="wrap">
   <span class="chip">Roadmap</span>
   <h2>Fases del plan</h2>
-  <p class="sub">Detalles en <a href="https://github.com/linnoff88-dev/execucao-longa/blob/main/docs/PLANO-EXECUCAO-LONGA.md" target="_blank" rel="noopener">docs/PLANO-EXECUCAO-LONGA.md</a> (en portugués).</p>
+  <p class="sub">Detalles en <a href="https://github.com/linnoff88-dev/arckhe-execucao-longa/blob/main/docs/PLANO-EXECUCAO-LONGA.md" target="_blank" rel="noopener">docs/PLANO-EXECUCAO-LONGA.md</a> (en portugués).</p>
   <div class="phase"><div class="tag">F0 ✓</div><div class="d"><strong>Documentación y plantillas</strong><span>Material de origen, investigación, plan y plantillas publicados.</span></div></div>
   <div class="phase"><div class="tag">F1 ✓</div><div class="d"><strong>Piloto</strong><span>Ejecución larga real (medir-sessao): goal nivel 3, 14 tests congelados, loop headless — concluida en el 1.er ciclo, en 3 min, y verificada aparte.</span></div></div>
   <div class="phase"><div class="tag">F2 ✓</div><div class="d"><strong>Medición</strong><span>tools/medir-sessao.py: lee 1,8 GB en ~9 s; coincide con el oráculo en 2 sesiones grandes y en una tercera nunca vista.</span></div></div>

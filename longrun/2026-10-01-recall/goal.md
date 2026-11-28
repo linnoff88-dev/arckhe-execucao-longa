@@ -8,8 +8,8 @@
 
 ## Especificaçêo
 - Só biblioteca padrêo do Python (`sqlite3` com FTS5, `gzip`, `json`, `argparse`). Leitura em streaming.
-- Banco: `$RECALL_DB` ou `~/.local/share/execucao-longa/recall.db`. Tokenizer FTS5 `unicode61 remove_diacritics 2` (busca sem acento acha com acento).
-- **`recall.py indexar [--codex DIR] [--claude DIR] [--arquivo DIR]`** — padrões: `~/.codex/sessions`, `~/.claude/projects`, `~/.local/share/execucao-longa/arquivo`. Varre `*.jsonl` recursivamente nas duas primeiras; em `--arquivo`, varre `*.jsonl.gz` e a fonte é o 1º diretório do caminho relativo (`codex/…` ou `claude/…`).
+- Banco: `$RECALL_DB` ou `~/.local/share/arckhe-execucao-longa/recall.db`. Tokenizer FTS5 `unicode61 remove_diacritics 2` (busca sem acento acha com acento).
+- **`recall.py indexar [--codex DIR] [--claude DIR] [--arquivo DIR]`** — padrões: `~/.codex/sessions`, `~/.claude/projects`, `~/.local/share/arckhe-execucao-longa/arquivo`. Varre `*.jsonl` recursivamente nas duas primeiras; em `--arquivo`, varre `*.jsonl.gz` e a fonte é o 1º diretório do caminho relativo (`codex/…` ou `claude/…`).
   - **Incremental:** guarda por arquivo o tamanho, o mtime e o byte já lido. Arquivo maior → lê só o resto. Arquivo menor que o já lido (reescrito) → apaga os trechos dele e reindexa do zero. `.gz` sem mudança de tamanho/mtime → pula. Rodar duas vezes seguidas nêo duplica nada.
   - Linhas que nêo sêo JSON sêo ignoradas (mas contam para o número da linha).
   - Ao terminar, imprime quantos arquivos e trechos novos.

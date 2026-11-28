@@ -5,8 +5,8 @@ Procura execuções ativas (longrun/*/state.md sem "concluído") nos projetos e 
   - PARADO: o loop-longrun.sh registrou parada (estagnaçêo, teto de ciclos) no loop.log;
   - PARADO SEM AVISO: a pasta tem loop.log mas nenhum processo do loop está vivo nela;
   - OCIOSA: nada mudou na pasta e nenhuma sessêo (Codex/Claude) gravou eventos há mais de N minutos.
-Cada problema alerta uma vez (estado em ~/.local/state/execucao-longa/vigia.json) e volta a alertar
-só depois de resolvido. Alerta = linha em ~/.local/state/execucao-longa/alertas.log (+ notify-send só com --desktop).
+Cada problema alerta uma vez (estado em ~/.local/state/arckhe-execucao-longa/vigia.json) e volta a alertar
+só depois de resolvido. Alerta = linha em ~/.local/state/arckhe-execucao-longa/alertas.log (+ notify-send só com --desktop).
 --notificar-cmd permite plugar outro canal (ex.: Telegram) — só com autorizaçêo para essa API.
 
 Uso: tools/vigia.py [--raiz ~/projetos] [--ocioso-min 30] [--notificar-cmd CMD] [--seco]
