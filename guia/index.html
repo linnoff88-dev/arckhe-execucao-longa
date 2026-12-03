@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Execuçêo Longa — agentes que trabalham horas e dias sem perder o rumo</title>
 <meta name="description" content="Como usar execuções longas no Codex (/goal) e no Claude Code: objetivo verificável, arquivos de estado, ciclo contínuo, guardrails e métricas. Pesquisa de out/2026.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" 
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" 
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -105,9 +105,9 @@
   <a class="brand" href="#top"><span class="emoji">⏳</span> Execuçêo Longa</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://ARCKHÉ AI" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
     <a class="sec" href="#oque">O que é</a>
@@ -206,7 +206,7 @@
   <div class="card" style="margin-top:18px;border-color:var(--amb)"><h3>⚠️ Existem duas session-handoff: confira qual você tem</h3>
     <div class="grid g2" style="margin-top:10px">
       <div><p><b>Versêo comum (só chat)</b>, a que circula em kits e repositórios de skills: mostra o resumo na conversa e nêo grava nada. Ao dar <code>/clear</code>, o resumo vai embora junto, a menos que você copie à mêo, e o <code>/prime</code> nêo encontra o que ler.</p></div>
-      <div><p><b>Versêo ARCKHÉ (grava em arquivo)</b>, do kit <a href="https://github.com/linnoff88-dev/agente-claude-codex" target="_blank" rel="noopener">agente-claude-codex</a> (1.5.2), também no <a href="https://linnoff88-dev.github.io/arckhe-execucao-longa/ target="_blank" rel="noopener">skillmanager3x</a>, com <code>latest.md</code> como índice de abertos: mostra no chat <b>e</b> grava em <code>handoffs/</code>; cria a pasta se o projeto só tiver <code>CLAUDE.md</code>. Funciona no Claude Code (<code>~/.claude/skills</code>) e no Codex (<code>~/.agents/skills</code>), com o <code>/prime</code> como par.</p></div>
+      <div><p><b>Versêo ARCKHÉ (grava em arquivo)</b>, do kit <a href="https://github.com/linnoff88-dev/agente-claude-codex" target="_blank" rel="noopener">agente-claude-codex</a> (1.5.2), também no <a href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener">skillmanager3x</a>, com <code>latest.md</code> como índice de abertos: mostra no chat <b>e</b> grava em <code>handoffs/</code>; cria a pasta se o projeto só tiver <code>CLAUDE.md</code>. Funciona no Claude Code (<code>~/.claude/skills</code>) e no Codex (<code>~/.agents/skills</code>), com o <code>/prime</code> como par.</p></div>
     </div>
     <pre><span class="c"># 0 = versêo só chat; 1 ou mais = grava em handoffs/</span>
 <span class="k">grep</span> -c <span class="s">"handoffs/history"</span> ~/.claude/skills/session-handoff/SKILL.md
@@ -216,7 +216,7 @@
 scripts/sync-skills.sh install session-handoff --all
 scripts/sync-skills.sh install session-handoff --all --apply --replace
 scripts/sync-skills.sh install prime --all --apply --replace</pre>
-    <p class="mut" style="margin-top:8px">O <code>--replace</code> guarda a versêo antiga em <code>~/.claude/skills-backup/</code> e <code>~/.agents/skills-backup/</code>. Guia do kit: <a href="https://linnoff88-dev.github.io/arckhe-execucao-longa/ target="_blank" rel="noopener">agente-claude-codex/guia</a>.</p>
+    <p class="mut" style="margin-top:8px">O <code>--replace</code> guarda a versêo antiga em <code>~/.claude/skills-backup/</code> e <code>~/.agents/skills-backup/</code>. Guia do kit: <a href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener">agente-claude-codex/guia</a>.</p>
   </div>
 </div></section>
 
@@ -391,10 +391,10 @@ scripts/sync-skills.sh install prime --all --apply --replace</pre>
   <span class="chip">Relacionados</span>
   <h2>Outros projetos do ARCKHÉ sobre o tema</h2>
   <div class="grid g3" style="margin-top:20px">
-    <a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/ target="_blank" rel="noopener"><h3>🗂️ skillmanager3x</h3><p>As skills session-handoff e prime que este hook aciona: gravam e retomam o handoff.</p></a>
-    <a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/ target="_blank" rel="noopener"><h3>🧠 agente-claude-codex</h3><p>Núcleo portátil e handoff entre sessões e agentes.</p></a>
-    <a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/ target="_blank" rel="noopener"><h3>🧰 claude-session-kit</h3><p>Statusline, checkpoints e handoff antes do /clear.</p></a>
-    <a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/ target="_blank" rel="noopener"><h3>🔁 loop-r</h3><p>Loops autoaperfeiçoáveis com evidência e rollback.</p></a>
+    <a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener"><h3>🗂️ skillmanager3x</h3><p>As skills session-handoff e prime que este hook aciona: gravam e retomam o handoff.</p></a>
+    <a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener"><h3>🧠 agente-claude-codex</h3><p>Núcleo portátil e handoff entre sessões e agentes.</p></a>
+    <a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener"><h3>🧰 claude-session-kit</h3><p>Statusline, checkpoints e handoff antes do /clear.</p></a>
+    <a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener"><h3>🔁 loop-r</h3><p>Loops autoaperfeiçoáveis com evidência e rollback.</p></a>
   </div>
 </div></section>
 
@@ -403,7 +403,7 @@ scripts/sync-skills.sh install prime --all --apply --replace</pre>
     <div class="pill">Codex /goal</div><div class="pill">Claude Code</div><div class="pill">Markdown</div>
     <p style="margin-top:18px">Execuçêo Longa · pesquisa de 01/10/2026 ·
       <a href="https://github.com/linnoff88-dev/arckhe-execucao-longa">linnoff88-dev/execucao-longa</a> ·
-      <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
+      <a href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ AI</a></p>
   </div>
 </footer>
 
