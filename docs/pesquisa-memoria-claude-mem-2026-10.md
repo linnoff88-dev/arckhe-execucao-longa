@@ -8,7 +8,7 @@ Verificaçêo feita em 01/10/2026 nesta máquina, **só leitura**: nada foi alte
 - O worker está de pé (`localhost:37700/api/health` → `status: ok`), com captura ao vivo: as observações desta própria sessêo apareceram no banco em minutos.
 - A busca responde: `api/search?query=loop-longrun` devolveu os registros do dia.
 - O servidor MCP (`scripts/mcp-server.cjs`) responde a `initialize` e `tools/list` quando testado à parte. A falha "Connection closed" no início da sessêo foi passageira.
-- Volume: 61.890 observações, 18.746 resumos de sessêo e 21.893 prompts, de maio a outubro/2026, em vários projetos (mkivideos, wifi, ARCKHÉccbot, ARCKHÉpro-mono…). Esse histórico sobreviveu à limpeza de 30 dias do Claude Code.
+- Volume: 61.890 observações, 18.746 resumos de sessêo e 21.893 prompts, de maio a outubro/2026, em vários projetos (mkivideos, wifi, ARCKHÉccbot, ARCKHÉ AI-mono…). Esse histórico sobreviveu à limpeza de 30 dias do Claude Code.
 
 **Problemas**
 | Achado | Número | Efeito |
