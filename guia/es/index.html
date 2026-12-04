@@ -1,423 +1,190 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ejecución Larga — agentes que trabajan horas y días sin perder el rumbo</title>
-<meta name="description" content="Cómo usar ejecuciones largas en Codex (/goal) y en Claude Code: objetivo verificable, archivos de estado, ciclo continuo, guardrails y métricas. Investigación de oct/2026.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" 
+<!DOCTYPE html><html lang="es"><head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ejecución Larga — agentes que trabajan horas y días sin perder el rumbo</title><meta name="description" content="Cómo usar ejecuciones largas en Codex (/goal) y en Claude Code: objetivo verificable, archivos de estado, ciclo continuo, guardrails y métricas. Investigación de oct/2026."><link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" 
 <link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" 
 <link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
-    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
-    color-scheme:dark;
-  }
-  body.light{
-    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
-    color-scheme:light;
-  }
-  body.light .hero .glow{opacity:.5}
-  body.light pre{background:#0e0e14;color:#d6d6e0}
-  body.light pre .c{color:#8a8a98}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
-  a{color:var(--amb);text-decoration:none}
-  code,pre{font-family:"JetBrains Mono",monospace}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-  .mut{color:var(--mut)} .amb{color:var(--amb)}
-  .chip{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
-  nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
-  nav .brand{display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
-  nav .brand .emoji{font-size:1.25rem}
-  nav .sep{color:var(--mut);opacity:.45}
-  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .ARCKHÉ:hover{filter:brightness(1.15)}
-  nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .pro:hover{filter:brightness(1.15)}
-  nav .clubpro{display:inline-flex;align-items:center;gap:6px}
-  nav .links{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:.9rem}
-  nav .links a.sec{color:var(--mut);white-space:nowrap} nav .links a.sec:hover{color:var(--txt)}
-  .lang{display:inline-flex;gap:2px;font-family:Sora;font-size:.78rem}
-  .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
-  .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
-  .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
-  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-  @media(max-width:1600px){nav .links a.sec[href="#oque"],nav .links a.sec[href="#roadmap"]{display:none}}
-  @media(max-width:1280px){nav .links a.sec{display:none}}
-  @media(max-width:680px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
-  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-  .hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(226,162,59,.22),transparent 70%);pointer-events:none}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}
-  .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}
-  .hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}
-  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-  .hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
-  .hero figure img{width:100%;display:block}
-  @media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}
-  section{padding:62px 0;border-bottom:1px solid var(--line)}
-  section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
-  section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}
-  .grid{display:grid;gap:16px} .grid>*,.step>div{min-width:0}
-  .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
-  @media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
-  @media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-  .card h3{font-size:1.05rem;margin-bottom:.4em}
-  .card p{color:var(--mut);font-size:.92rem;margin:0}
-  .num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:rgba(226,162,59,.14);color:var(--amb);font-family:Sora;font-weight:800;font-size:.9rem;margin-bottom:.7em}
-  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-  .flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}
-  .flow .arr{color:var(--amb);border:none;background:none;padding:0 .1em}
-  pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
-  pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
-  .step{display:grid;grid-template-columns:46px 1fr;gap:16px;margin-bottom:26px}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
-  .step h3{font-size:1.12rem;margin-bottom:.3em}
-  .step p{color:var(--mut);margin:.2em 0 .7em}
-  .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media(max-width:680px){.ex{grid-template-columns:1fr}}
-  .ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-  .ex figure img{width:100%;display:block}
-  .ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}
-  .phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-  .phase:last-child{border:none}
-  .phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}
-  .phase .d strong{display:block;margin-bottom:.2em}
-  .phase .d span{color:var(--mut);font-size:.92rem}
-  footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
-  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
-</style>
-</head>
-<body>
-
-<nav><div class="wrap">
-  <a class="brand" href="#top"><span class="emoji">⏳</span> Ejecución Larga</a>
-  <span class="sep">|</span>
-  <span class="clubpro">
-    <a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a>
-    <span class="sep">-</span>
-    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">PRO</a>
-  </span>
-  <div class="links">
-    <a class="sec" href="#oque">Qué es</a>
-    <a class="sec" href="#fluxo">Cómo funciona</a>
-    <a class="sec" href="#troca">Handoff</a>
-    <a class="sec" href="#guia">Guía de uso</a>
-    <a class="sec" href="#criterios">Criterios</a>
-    <a class="sec" href="#contexto">Contexto y cola</a>
-    <a class="sec" href="#novidades">Novedades</a>
-    <a class="sec" href="#roadmap">Roadmap</a>
-    <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
-    <button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-execucao-longa" target="_blank" rel="noopener">GitHub</a>
-  </div>
-</div></nav>
-
-<header class="hero" id="top">
-  <div class="glow"></div>
-  <div class="wrap">
-    <div>
-      <span class="chip">Codex /goal · Claude Code /goal · oct/2026</span>
-      <h1>Agentes que trabajan durante horas, en <span class="amb">ejecución larga</span></h1>
-      <p class="lead">No se trata de pedirle al agente que "trabaje 10 horas". Se trata de darle un objetivo con una condición de terminado verificable, guardar el estado en archivos y poner límites. Trabaja en ciclos hasta concluir.</p>
-      <div class="cta">
-        <a class="btn" href="#guia">Empezar la guía</a>
-        <a class="btn ghost" href="#usar">Cómo usarlo todo</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-execucao-longa" target="_blank" rel="noopener">Ver en GitHub</a>
-      </div>
-    </div>
-    <figure><img src="../assets/../capa/capa.png" alt="Banner Ejecución Larga: agentes que trabajan horas y días sin perder el rumbo"></figure>
-  </div>
-</header>
-
-<section id="video"><div class="wrap">
-  <span class="chip">Video</span>
-  <h2>Míralo en video</h2>
-  <p class="sub">El proyecto explicado en pocos minutos.</p>
-  <div style="position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;border:1px solid var(--line,#26263a)"><iframe src="https://www.youtube.com/embed/Jv9QHUQQi0Q" title="Míralo en video" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe></div>
-</div></section>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"><style>
+:root{
+--bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+--txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; 
+color-scheme:dark;
+}
+body.light{
+--bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+--txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; 
+color-scheme:light;
+}
+body.light .hero .glow{opacity:.5}
+body.light pre{background:#0e0e14;color:#d6d6e0}
+body.light pre .c{color:#8a8a98}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
+a{color:var(--amb);text-decoration:none}
+code,pre{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.mut{color:var(--mut)} .amb{color:var(--amb)}
+.chip{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
+nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+nav .brand{display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
+nav .brand .emoji{font-size:1.25rem}
+nav .sep{color:var(--mut);opacity:.45}
+nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+nav .ARCKHÉ:hover{filter:brightness(1.15)}
 
 
-<section id="oque"><div class="wrap">
-  <span class="chip">Qué es</span>
-  <h2>Un método + plantillas para ejecuciones largas</h2>
-  <p class="sub">Este repositorio reúne el material de origen sobre la sesión larga en Codex, una investigación de las novedades de jul–oct/2026 con fuentes, un plan de uso y plantillas listas para copiar.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="Los seis pilares: /goal, archivos de estado, ciclo continuo, guardrails, métricas y fases" loading="lazy" style="width:100%;display:block"></figure>
-  <div class="grid g3">
-    <div class="card"><h3>🎯 Objetivo verificable</h3><p>El /goal necesita Resultado, Restricciones y Verificación: comandos cuya salida prueba que terminó. Nada de "hasta que quede bien".</p></div>
-    <div class="card"><h3>🗂️ Estado en archivos</h3><p>goal, plan, state, progress, failures y decisions.md guardan la tarea; canal.md guarda lo que la compactación pierde (hechos, glosario, trampas). Tras compactar o reanudar, el agente vuelve a leer los archivos en lugar de depender de la memoria de la conversación.</p></div>
-    <div class="card"><h3>🛡️ Límites y compuertas</h3><p>Tiempo, tokens y memoria con límite. Gasto de créditos, API, producción y acciones irreversibles se convierten en compuerta humana.</p></div>
-  </div>
-</div></section>
+nav .brandlinks{display:inline-flex;align-items:center;gap:6px}
+nav .links{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:.9rem}
+nav .links a.sec{color:var(--mut);white-space:nowrap} nav .links a.sec:hover{color:var(--txt)}
+.lang{display:inline-flex;gap:2px;font-family:Sora;font-size:.78rem}
+.lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(108,103,189,.12)}
+.tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
+.tgl:hover{border-color:var(--amb)}
+.btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+@media(max-width:1600px){nav .links a.sec[href="#oque"],nav .links a.sec[href="#roadmap"]{display:none}}
+@media(max-width:1280px){nav .links a.sec{display:none}}
+@media(max-width:680px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(108,103,189,.22),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}
+.hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
+.hero figure img{width:100%;display:block}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}
+section{padding:62px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
+section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}
+.grid{display:grid;gap:16px} .grid>*,.step>div{min-width:0}
+.g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:1.05rem;margin-bottom:.4em}
+.card p{color:var(--mut);font-size:.92rem;margin:0}
+.num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:rgba(108,103,189,.14);color:var(--amb);font-family:Sora;font-weight:800;font-size:.9rem;margin-bottom:.7em}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}
+.flow .arr{color:var(--amb);border:none;background:none;padding:0 .1em}
+pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
+pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
+.step{display:grid;grid-template-columns:46px 1fr;gap:16px;margin-bottom:26px}
+.step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:1.12rem;margin-bottom:.3em}
+.step p{color:var(--mut);margin:.2em 0 .7em}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:680px){.ex{grid-template-columns:1fr}}
+.ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.ex figure img{width:100%;display:block}
+.ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}
+.phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.phase:last-child{border:none}
+.phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}
+.phase .d strong{display:block;margin-bottom:.2em}
+.phase .d span{color:var(--mut);font-size:.92rem}
+footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
+/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F7F4EC;--bg2:#EFEAD9;--card:#FFFFFF;--line:#E2DACB;--txt:#23201A;--mut:#6B6459;--amb:#6C67BD;--amb2:#AA85B1;--sky:#697B93}html[data-theme=sepia]{--bg:#F1E9D8;--bg2:#E9DFC8;--card:#FBF6E9;--line:#D9CBAE;--txt:#332A1C;--mut:#7C6A50;--amb:#6C67BD;--amb2:#AA85B1;--sky:#5A6E82}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito]{--read:54ch}html[data-line-width="70"],html[data-line-width=largo]{--read:66ch}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style></head><body><nav><div class="wrap"><a class="brand" href="#top"><span class="emoji">⏳</span> Ejecución Larga</a><span class="sep">|</span><span class="brandlinks"><a class="ARCKHÉ" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a></span><div class="links"><a class="sec" href="#oque">Qué es</a><a class="sec" href="#fluxo">Cómo funciona</a><a class="sec" href="#troca">Handoff</a><a class="sec" href="#guia">Guía de uso</a><a class="sec" href="#criterios">Criterios</a><a class="sec" href="#contexto">Contexto y cola</a><a class="sec" href="#novidades">Novedades</a><a class="sec" href="#roadmap">Roadmap</a><span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span><button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button><a class="btn" href="https://github.com/linnoff88-dev/arckhe-execucao-longa" target="_blank" rel="noopener">GitHub</a></div></div></nav><header class="hero" id="top"><div class="glow"></div><div class="wrap"><div><span class="chip">Codex /goal · Claude Code /goal · oct/2026</span><h1>Agentes que trabajan durante horas, en <span class="amb">ejecución larga</span></h1><p class="lead">No se trata de pedirle al agente que "trabaje 10 horas". Se trata de darle un objetivo con una condición de terminado verificable, guardar el estado en archivos y poner límites. Trabaja en ciclos hasta concluir.</p><div class="cta"><a class="btn" href="#guia">Empezar la guía</a><a class="btn ghost" href="#usar">Cómo usarlo todo</a><a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-execucao-longa" target="_blank" rel="noopener">Ver en GitHub</a></div></div><figure><img src="https://linnoff88-dev.github.io/arckhe-execucao-longa/guia/" alt="Banner Ejecución Larga: agentes que trabajan horas y días sin perder el rumbo"></figure></div></header><section id="video"><div class="wrap"><span class="chip">Video</span><h2>Míralo en video</h2><p class="sub">El proyecto explicado en pocos minutos.</p><div style="position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;border:1px solid var(--line,#26263a)"><iframe src="https://www.youtube.com/embed/Jv9QHUQQi0Q" title="Míralo en video" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe></div></div></section><section id="oque"><div class="wrap"><span class="chip">Qué es</span><h2>Un método + plantillas para ejecuciones largas</h2><p class="sub">Este repositorio reúne el material de origen sobre la sesión larga en Codex, una investigación de las novedades de jul–oct/2026 con fuentes, un plan de uso y plantillas listas para copiar.</p><figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="https://linnoff88-dev.github.io/arckhe-execucao-longa/guia/" alt="Los seis pilares: /goal, archivos de estado, ciclo continuo, guardrails, métricas y fases" loading="lazy" style="width:100%;display:block"></figure><div class="grid g3"><div class="card"><h3>🎯 Objetivo verificable</h3><p>El /goal necesita Resultado, Restricciones y Verificación: comandos cuya salida prueba que terminó. Nada de "hasta que quede bien".</p></div><div class="card"><h3>🗂️ Estado en archivos</h3><p>goal, plan, state, progress, failures y decisions.md guardan la tarea; canal.md guarda lo que la compactación pierde (hechos, glosario, trampas). Tras compactar o reanudar, el agente vuelve a leer los archivos en lugar de depender de la memoria de la conversación.</p></div><div class="card"><h3>🛡️ Límites y compuertas</h3><p>Tiempo, tokens y memoria con límite. Gasto de créditos, API, producción y acciones irreversibles se convierten en compuerta humana.</p></div></div></div></section><section id="fluxo"><div class="wrap"><span class="chip">Cómo funciona</span><h2>Un ciclo que solo se detiene cuando se alcanza el criterio</h2><p class="sub">El agente elige siempre la siguiente acción útil, prueba, registra y continúa. Tres ciclos sin avance medible = detenerse y llamar al humano.</p><div class="flow"><span>Objetivo</span><span class="arr">→</span><span>Lee el estado</span><span class="arr">→</span><span>Siguiente acción</span><span class="arr">→</span><span>Ejecuta</span><span class="arr">→</span><span>Prueba</span><span class="arr">→</span><span>Corrige</span><span class="arr">→</span><span>Guarda estado + commit</span><span class="arr">↺</span></div><div class="grid g3" style="margin-top:26px"><div class="card"><h3>Sesión persistente</h3><p>Continuidad lógica del trabajo: el mismo objetivo, el mismo historial.</p></div><div class="card"><h3>Compactación</h3><p>Resume el historial antiguo para que quepa en la ventana. Cambia el prefijo y baja el caché justo después — es lo esperado.</p></div><div class="card"><h3>Prompt cache</h3><p>Reutiliza el prefijo idéntico. En sesiones continuas el acierto supera el 95%. Mida <code>cached ÷ input</code>.</p></div></div></div></section><section id="troca"><div class="wrap"><span class="chip">Destacado · cambio de sesión</span><h2>Cambiar de sesión sin perder el hilo: <span class="amb">handoff → /clear → /prime</span></h2><p class="sub">Cuando el contexto se llena o la sesión ya se compactó, no insistas en la misma conversación. Guarda el estado en un archivo, limpia y vuelve a empezar leyendo ese archivo. Es el proceso que recomendamos para cualquier trabajo largo, en Claude Code y en Codex.</p><div class="flow"><span>/session-handoff (guarda)</span><span class="arr">→</span><span>/clear (vacía la conversación)</span><span class="arr">→</span><span>/prime (relee y resume)</span><span class="arr">→</span><span>Sigue desde la próxima acción</span></div><div class="grid g3" style="margin-top:26px"><div class="card"><h3>💾 1. /session-handoff</h3><p>Escribe lo que se hizo, lo que está en curso, la <b>próxima acción exacta</b> y lo que depende del humano, sin secretos. Guarda un archivo nuevo en <code>handoffs/history/&lt;fecha-UTC&gt;.md</code> (nunca sobrescribe) y actualiza <code>handoffs/latest.md</code>.</p></div><div class="card"><h3>🧹 2. /clear</h3><p>Empieza de cero: contexto vacío, sin el peso de las compactaciones. No se pierde nada, porque el estado está en el archivo. En Codex, abre una sesión nueva.</p></div><div class="card"><h3>🔎 3. /prime</h3><p>Antes de actuar, lee <code>AGENTS.md</code>/<code>CLAUDE.md</code>, <code>context/</code>, <code>tasks/current.md</code> y <code>handoffs/latest.md</code> y devuelve un resumen corto: objetivo, regla principal con fuente, última decisión, próxima acción y conflictos. Solo lee: nunca retoma publicación, deploy ni envíos por su cuenta.</p></div></div><div class="card" style="margin-top:18px;border-color:var(--amb)"><h3>⚡ Automático con el hook</h3><p>Con <code>tools/hook-longrun.sh</code> activado, el agente guarda el handoff solo al <b>~70%</b> y al <b>~85%</b> del contexto y justo después de una compactación, mientras la caché sigue caliente (sale barato). El % se mide sobre el punto en que Claude Code compacta por tamaño (~967 mil tokens en los modelos de 1M). Parado ~55 min con más de ~200 mil, el propio Claude Code compacta por inactividad. El hook <b>comprueba</b> que el archivo se grabó y vuelve a pedirlo si no; en la 3.ª compactación pide sesión nueva; y si vuelves tras más de 1 h parado con contexto grande, <b>retiene tu primer mensaje</b> y avisa que la caché venció: reenviar continúa, <code>/clear</code> empieza limpio y la sesión nueva señala el último handoff. Tú solo haces <code>/clear</code> y <code>/prime</code>. Instalación en <a href="#usar">Cómo usarlo todo</a>.</p></div><div class="card" style="margin-top:18px;border-color:var(--amb)"><h3>🧊 "Sesión detenida hace Xh: el caché venció" no es un error</h3><p>¿Volviste a una sesión detenida hace más de <b>1 h</b> con más de <b>150 mil tokens</b>? El hook retiene el <b>primer mensaje una vez</b>. El caché dura ~1 h; después el mensaje relee toda la conversación sin caché y gasta mucho del límite. Ejemplo real (el aviso del hook está en portugués):</p><pre><span class="c">● UserPromptSubmit operation blocked by hook:</span>
+Sessão parada há 5h33: o cache venceu e esta mensagem vai reprocessar ~220 mil tokens do seu limite. Para continuar aqui, reenvie a mensagem. Para começar limpo: /clear e depois /prime (o último handoff do projeto é indicado na abertura).
 
-<section id="fluxo"><div class="wrap">
-  <span class="chip">Cómo funciona</span>
-  <h2>Un ciclo que solo se detiene cuando se alcanza el criterio</h2>
-  <p class="sub">El agente elige siempre la siguiente acción útil, prueba, registra y continúa. Tres ciclos sin avance medible = detenerse y llamar al humano.</p>
-  <div class="flow">
-    <span>Objetivo</span><span class="arr">→</span>
-    <span>Lee el estado</span><span class="arr">→</span>
-    <span>Siguiente acción</span><span class="arr">→</span>
-    <span>Ejecuta</span><span class="arr">→</span>
-    <span>Prueba</span><span class="arr">→</span>
-    <span>Corrige</span><span class="arr">→</span>
-    <span>Guarda estado + commit</span><span class="arr">↺</span>
-  </div>
-  <div class="grid g3" style="margin-top:26px">
-    <div class="card"><h3>Sesión persistente</h3><p>Continuidad lógica del trabajo: el mismo objetivo, el mismo historial.</p></div>
-    <div class="card"><h3>Compactación</h3><p>Resume el historial antiguo para que quepa en la ventana. Cambia el prefijo y baja el caché justo después — es lo esperado.</p></div>
-    <div class="card"><h3>Prompt cache</h3><p>Reutiliza el prefijo idéntico. En sesiones continuas el acierto supera el 95%. Mida <code>cached ÷ input</code>.</p></div>
-  </div>
-</div></section>
+Original prompt: ficou muito ruim, a movimentação da apresentação...</pre><p><b>Seguir aquí:</b> reenvía el mismo mensaje (pasa directo). <b>Empezar liviano (recomendado):</b><code>/clear</code> + <code>/prime</code> y repite el pedido, ~20 mil tokens en lugar de 220 mil. Cada sesión cuenta aparte: dos sesiones detenidas avisan una vez cada una. Ajuste: <code>LONGRUN_PAUSA_MIN=120</code> (solo después de 2 h), <code>LONGRUN_PAUSA_TOKENS=300000</code> (solo contextos mayores), <code>LONGRUN_PAUSA_TOKENS=0</code> (desactiva).</p></div><div class="card" style="margin-top:18px;border-color:var(--amb)"><h3>⚠️ Hay dos session-handoff: revisa cuál tienes</h3><div class="grid g2" style="margin-top:10px"><div><p><b>Versión común (solo chat)</b>, la que circula en kits y repositorios de skills: muestra el resumen en la conversación y no guarda nada. Al hacer <code>/clear</code>, el resumen se va con ella, salvo que lo copies a mano, y <code>/prime</code> no encuentra qué leer.</p></div><div><p><b>Versión ARCKHÉ (guarda en archivo)</b>, del kit <a href="https://github.com/linnoff88-dev/arckhe-agente-claude-codex" target="_blank" rel="noopener">agente-claude-codex</a> (1.5.2), también en <a href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener">skillmanager3x</a>, con <code>latest.md</code> como índice de abiertos: lo muestra en el chat <b>y</b> lo guarda en <code>handoffs/</code>; crea la carpeta si el proyecto solo tiene <code>CLAUDE.md</code>. Funciona en Claude Code (<code>~/.claude/skills</code>) y en Codex (<code>~/.agents/skills</code>), junto con <code>/prime</code>.</p></div></div><pre><span class="c"># 0 = versión solo chat; 1 o más = guarda en handoffs/</span><span class="k">grep</span> -c <span class="s">"handoffs/history"</span> ~/.claude/skills/session-handoff/SKILL.md
 
-<section id="troca"><div class="wrap">
-  <span class="chip">Destacado · cambio de sesión</span>
-  <h2>Cambiar de sesión sin perder el hilo: <span class="amb">handoff → /clear → /prime</span></h2>
-  <p class="sub">Cuando el contexto se llena o la sesión ya se compactó, no insistas en la misma conversación. Guarda el estado en un archivo, limpia y vuelve a empezar leyendo ese archivo. Es el proceso que recomendamos para cualquier trabajo largo, en Claude Code y en Codex.</p>
-  <div class="flow">
-    <span>/session-handoff (guarda)</span><span class="arr">→</span>
-    <span>/clear (vacía la conversación)</span><span class="arr">→</span>
-    <span>/prime (relee y resume)</span><span class="arr">→</span>
-    <span>Sigue desde la próxima acción</span>
-  </div>
-  <div class="grid g3" style="margin-top:26px">
-    <div class="card"><h3>💾 1. /session-handoff</h3><p>Escribe lo que se hizo, lo que está en curso, la <b>próxima acción exacta</b> y lo que depende del humano, sin secretos. Guarda un archivo nuevo en <code>handoffs/history/&lt;fecha-UTC&gt;.md</code> (nunca sobrescribe) y actualiza <code>handoffs/latest.md</code>.</p></div>
-    <div class="card"><h3>🧹 2. /clear</h3><p>Empieza de cero: contexto vacío, sin el peso de las compactaciones. No se pierde nada, porque el estado está en el archivo. En Codex, abre una sesión nueva.</p></div>
-    <div class="card"><h3>🔎 3. /prime</h3><p>Antes de actuar, lee <code>AGENTS.md</code>/<code>CLAUDE.md</code>, <code>context/</code>, <code>tasks/current.md</code> y <code>handoffs/latest.md</code> y devuelve un resumen corto: objetivo, regla principal con fuente, última decisión, próxima acción y conflictos. Solo lee: nunca retoma publicación, deploy ni envíos por su cuenta.</p></div>
-  </div>
-  <div class="card" style="margin-top:18px;border-color:var(--amb)"><h3>⚡ Automático con el hook</h3><p>Con <code>tools/hook-longrun.sh</code> activado, el agente guarda el handoff solo al <b>~70%</b> y al <b>~85%</b> del contexto y justo después de una compactación, mientras la caché sigue caliente (sale barato). El % se mide sobre el punto en que Claude Code compacta por tamaño (~967 mil tokens en los modelos de 1M). Parado ~55 min con más de ~200 mil, el propio Claude Code compacta por inactividad. El hook <b>comprueba</b> que el archivo se grabó y vuelve a pedirlo si no; en la 3.ª compactación pide sesión nueva; y si vuelves tras más de 1 h parado con contexto grande, <b>retiene tu primer mensaje</b> y avisa que la caché venció: reenviar continúa, <code>/clear</code> empieza limpio y la sesión nueva señala el último handoff. Tú solo haces <code>/clear</code> y <code>/prime</code>. Instalación en <a href="#usar">Cómo usarlo todo</a>.</p></div>
-  <div class="card" style="margin-top:18px;border-color:var(--amb)"><h3>🧊 "Sesión detenida hace Xh: el caché venció" no es un error</h3><p>¿Volviste a una sesión detenida hace más de <b>1 h</b> con más de <b>150 mil tokens</b>? El hook retiene el <b>primer mensaje una vez</b>. El caché dura ~1 h; después el mensaje relee toda la conversación sin caché y gasta mucho del límite. Ejemplo real (el aviso del hook está en portugués):</p>
-    <pre><span class="c">● UserPromptSubmit operation blocked by hook:</span>
-  Sessêo parada há 5h33: o cache venceu e esta mensagem vai reprocessar ~220 mil tokens do seu limite. Para continuar aqui, reenvie a mensagem. Para começar limpo: /clear e depois /prime (o último handoff do projeto é indicado na abertura).
-
-  Original prompt: ficou muito ruim, a movimentaçêo da apresentaçêo...</pre>
-    <p><b>Seguir aquí:</b> reenvía el mismo mensaje (pasa directo). <b>Empezar liviano (recomendado):</b> <code>/clear</code> + <code>/prime</code> y repite el pedido, ~20 mil tokens en lugar de 220 mil. Cada sesión cuenta aparte: dos sesiones detenidas avisan una vez cada una. Ajuste: <code>LONGRUN_PAUSA_MIN=120</code> (solo después de 2 h), <code>LONGRUN_PAUSA_TOKENS=300000</code> (solo contextos mayores), <code>LONGRUN_PAUSA_TOKENS=0</code> (desactiva).</p></div>
-  <div class="card" style="margin-top:18px;border-color:var(--amb)"><h3>⚠️ Hay dos session-handoff: revisa cuál tienes</h3>
-    <div class="grid g2" style="margin-top:10px">
-      <div><p><b>Versión común (solo chat)</b>, la que circula en kits y repositorios de skills: muestra el resumen en la conversación y no guarda nada. Al hacer <code>/clear</code>, el resumen se va con ella, salvo que lo copies a mano, y <code>/prime</code> no encuentra qué leer.</p></div>
-      <div><p><b>Versión ARCKHÉ (guarda en archivo)</b>, del kit <a href="https://github.com/linnoff88-dev/agente-claude-codex" target="_blank" rel="noopener">agente-claude-codex</a> (1.5.2), también en <a href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener">skillmanager3x</a>, con <code>latest.md</code> como índice de abiertos: lo muestra en el chat <b>y</b> lo guarda en <code>handoffs/</code>; crea la carpeta si el proyecto solo tiene <code>CLAUDE.md</code>. Funciona en Claude Code (<code>~/.claude/skills</code>) y en Codex (<code>~/.agents/skills</code>), junto con <code>/prime</code>.</p></div>
-    </div>
-    <pre><span class="c"># 0 = versión solo chat; 1 o más = guarda en handoffs/</span>
-<span class="k">grep</span> -c <span class="s">"handoffs/history"</span> ~/.claude/skills/session-handoff/SKILL.md
-
-<span class="c"># instalar o cambiar por la versión que guarda (vista previa primero, luego --apply)</span>
-<span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/agente-claude-codex</span> && <span class="k">cd</span> agente-claude-codex
+<span class="c"># instalar o cambiar por la versión que guarda (vista previa primero, luego --apply)</span><span class="k">git clone</span><span class="s">https://github.com/linnoff88-dev/arckhe-agente-claude-codex</span> && <span class="k">cd</span> agente-claude-codex
 scripts/sync-skills.sh install session-handoff --all
 scripts/sync-skills.sh install session-handoff --all --apply --replace
-scripts/sync-skills.sh install prime --all --apply --replace</pre>
-    <p class="mut" style="margin-top:8px"><code>--replace</code> guarda la versión anterior en <code>~/.claude/skills-backup/</code> y <code>~/.agents/skills-backup/</code>. Guía del kit: <a href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener">agente-claude-codex/guia</a>.</p>
-  </div>
-</div></section>
-
-<section id="pre"><div class="wrap">
-  <span class="chip">Requisitos previos</span>
-  <h2>Lo que necesita</h2>
-  <p class="sub">Un agente de código con modo de objetivo y un proyecto con alguna prueba automática que sirva de oráculo.</p>
-  <div class="grid g3">
-    <div class="card"><h3>Codex CLI</h3><p>El <code>/goal</code> vive dentro del TUI (no aparece en el <code>--help</code>).</p><pre><span class="c"># versión reciente</span>
-<span class="k">codex</span> --version</pre></div>
-    <div class="card"><h3>o Claude Code</h3><p>También tiene <code>/goal</code>, además de <code>/loop</code>, background agents y workflows.</p><pre><span class="k">claude</span> --version</pre></div>
-    <div class="card"><h3>Las plantillas</h3><p>Clone este repositorio para copiar los archivos de estado y los prompts.</p><pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-execucao-longa</span></pre></div>
-  </div>
-</div></section>
-
-<section id="guia"><div class="wrap">
-  <span class="chip">Guía de uso · paso a paso</span>
-  <h2>De la primera línea del goal hasta "concluido"</h2>
-  <p class="sub">Use las plantillas de <code>templates/</code>. Cada ejecución tiene su propia carpeta dentro del proyecto.</p>
-
-  <div class="step"><div class="b">1</div><div>
-    <h3>Cree la carpeta de estado de la ejecución</h3>
-    <p>Una carpeta por ejecución, con siete archivos (los seis de estado + canal.md).</p>
-<pre><span class="k">arckhe-execucao-longa/tools/novo-longrun.sh</span> . meu-objetivo   <span class="c"># crea la carpeta con los siete archivos y fecha el goal.md</span>
-
-<span class="c"># o a mano:</span>
-<span class="k">mkdir -p</span> longrun/2026-10-01-meu-objetivo
+scripts/sync-skills.sh install prime --all --apply --replace</pre><p class="mut" style="margin-top:8px"><code>--replace</code> guarda la versión anterior en <code>~/.claude/skills-backup/</code> y <code>~/.agents/skills-backup/</code>. Guía del kit: <a href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener">agente-claude-codex/guia</a>.</p></div></div></section><section id="pre"><div class="wrap"><span class="chip">Requisitos previos</span><h2>Lo que necesita</h2><p class="sub">Un agente de código con modo de objetivo y un proyecto con alguna prueba automática que sirva de oráculo.</p><div class="grid g3"><div class="card"><h3>Codex CLI</h3><p>El <code>/goal</code> vive dentro del TUI (no aparece en el <code>--help</code>).</p><pre><span class="c"># versión reciente</span><span class="k">codex</span> --version</pre></div><div class="card"><h3>o Claude Code</h3><p>También tiene <code>/goal</code>, además de <code>/loop</code>, background agents y workflows.</p><pre><span class="k">claude</span> --version</pre></div><div class="card"><h3>Las plantillas</h3><p>Clone este repositorio para copiar los archivos de estado y los prompts.</p><pre><span class="k">git clone</span><span class="s">https://github.com/linnoff88-dev/arckhe-execucao-longa</span></pre></div></div></div></section><section id="guia"><div class="wrap"><span class="chip">Guía de uso · paso a paso</span><h2>De la primera línea del goal hasta "concluido"</h2><p class="sub">Use las plantillas de <code>templates/</code>. Cada ejecución tiene su propia carpeta dentro del proyecto.</p><div class="step"><div class="b">1</div><div><h3>Cree la carpeta de estado de la ejecución</h3><p>Una carpeta por ejecución, con siete archivos (los seis de estado + canal.md).</p><pre><span class="k">arckhe-execucao-longa/tools/novo-longrun.sh</span> . meu-objetivo   <span class="c"># crea la carpeta con los siete archivos y fecha el goal.md</span><span class="c"># o a mano:</span><span class="k">mkdir -p</span> longrun/2026-10-01-meu-objetivo
 <span class="k">cp</span> arckhe-execucao-longa/templates/{goal,plan,state,progress,failures,decisions,canal}.md \
-   longrun/2026-10-01-meu-objetivo/</pre>
-  </div></div>
-
-  <div class="step"><div class="b">2</div><div>
-    <h3>Escriba el goal.md con criterios verificables</h3>
-    <p>Cada criterio es un comando y la salida esperada. Liste también las compuertas humanas.</p>
-<pre><span class="c">## Criterios de terminado (verificables)</span>
+longrun/2026-10-01-meu-objetivo/</pre></div></div><div class="step"><div class="b">2</div><div><h3>Escriba el goal.md con criterios verificables</h3><p>Cada criterio es un comando y la salida esperada. Liste también las compuertas humanas.</p><pre><span class="c">## Criterios de terminado (verificables)</span>
 - [ ] <span class="k">npm test</span>  → 0 fallos
 - [ ] <span class="k">npm run build</span>  → sale con código 0
 <span class="c">## Compuertas humanas (detenerse y preguntar)</span>
-- gasto de créditos / API de pago / deploy en producción</pre>
-  </div></div>
-
-  <div class="step"><div class="b">3</div><div>
-    <h3>Inicie el goal</h3>
-    <p>En Codex, pegue <code>templates/prompt-goal-codex.md</code> completado. Si el objetivo todavía es vago, ejecute <code>/plan</code> antes.</p>
-<pre><span class="k">codex</span>
-<span class="k">/goal</span> RESULTADO: ... VERIFICACIÓN: ... ESTADO: longrun/2026-10-01-meu-objetivo/
-<span class="c"># en Claude Code: la condición tiene que aparecer en la salida</span>
-<span class="k">/goal</span> <span class="s">la salida de npm test muestra 0 fallos y state.md dice "concluido"</span></pre>
-  </div></div>
-
-  <div class="step"><div class="b">4</div><div>
-    <h3>Acompañe sin interrumpir</h3>
-    <p>Vea el progreso, pause y reanude. Use fork para caminos alternativos.</p>
-<pre><span class="k">/goals</span>          <span class="c"># lista goals y estado</span>
-<span class="k">/goal pause</span>     <span class="c"># /goal resume para continuar</span>
-<span class="k">/side</span>           <span class="c"># pregunta de estado sin detener el trabajo</span>
-<span class="k">/fork</span>           <span class="c"># ramifica la sesión</span></pre>
-  </div></div>
-
-  <div class="step"><div class="b">5</div><div>
-    <h3>Sin interfaz: el loop headless</h3>
-    <p>Cada ciclo es un <code>codex exec</code> con stdin cerrado, timeout, tope de memoria y flock. Quien decide seguir es el test: el loop revierte cambios en tests protegidos, hace commit de checkpoint y se detiene por estancamiento.</p>
-<pre><span class="c"># loop.env + prompt.md na pasta (copie de longrun/2026-10-01-medir-sessao/)</span>
-<span class="k">arckhe-execucao-longa/tools/loop-longrun.sh</span> longrun/2026-10-01-meu-objetivo
-<span class="c"># se detiene solo: CONCLUIDO, 3 ciclos sin avance o tope de ciclos</span></pre>
-  </div></div>
-
-  <div class="step"><div class="b">6</div><div>
-    <h3>Cierre y mida</h3>
-    <p>Compruebe usted mismo (corra el test final, mire el hash de los tests) y registre en progress.md lo que muestra <code>medir-sessao.py</code>: duración, compactaciones, tokens, caché y salida de herramientas.</p>
-<pre><span class="k">python3</span> arckhe-execucao-longa/tools/medir-sessao.py &lt;sessêo.jsonl&gt;              <span class="c"># resumen: duración, compactaciones, caché</span>
-<span class="k">python3</span> arckhe-execucao-longa/tools/medir-sessao.py &lt;sessêo.jsonl&gt; --json --por-turno  <span class="c"># curva por turno</span></pre>
-  </div></div>
-</div></section>
-
-<section id="usar"><div class="wrap">
-  <span class="chip">Para empezar</span>
-  <h2>Cómo usarlo todo</h2>
-  <p class="sub">Instálelo una vez por máquina. Después, cada objetivo largo sigue uno de dos caminos: interactivo (usted lo acompaña) o headless (corre solo).</p>
-  <div class="card"><h3>1 · Una vez por máquina</h3><ol style="margin:8px 0 0;padding-left:20px;line-height:1.7"><li>Clone el repo en <code>~/projetos/execucao-longa</code>.</li><li>Pegue <code>templates/AGENTS-long-run.md</code> en el <code>CLAUDE.md</code> y el <code>AGENTS.md</code> globales.</li><li>En <code>~/.claude/settings.json</code>, conecte <code>tools/hook-longrun.sh</code> a <b>PreCompact</b>, <b>SessionStart</b> (matcher <code>compact|resume</code>), <b>PostToolUse</b> y <b>UserPromptSubmit</b>: recuerda guardar antes de compactar, pide releer después y avisa las franjas de contexto (50/70/85%). Ponga <code>"cleanupPeriodDays": 365</code> para que Claude no borre las transcripciones a los 30 días.</li><li>Active el vigía: copie <code>tools/systemd/longrun-vigia.*</code> a <code>~/.config/systemd/user/</code> y corra <code>systemctl --user enable --now longrun-vigia.timer</code>.</li><li>En los crons que llaman agentes: <code>flock -n</code> + <code>timeout</code>.</li></ol></div>
-  <div class="grid g2" style="margin-top:18px">
-    <div class="card"><h3>2A · Interactivo — usted acompaña</h3><ol style="margin:8px 0 0;padding-left:20px;line-height:1.7"><li><code>tools/novo-longrun.sh &lt;proyecto&gt; &lt;slug&gt;</code></li><li>Escriba el <code>goal.md</code> con criterios nivel 3.</li><li><code>/goal</code> en Codex o Claude Code con el prompt de <code>templates/</code>.</li><li>El hook pide releer el estado tras compactar o retomar; el vigía avisa si se traba.</li><li>Al final: <code>medir-sessao.py</code> y anótelo en <code>progress.md</code>.</li></ol></div>
-    <div class="card"><h3>2B · Headless — corre solo</h3><ol style="margin:8px 0 0;padding-left:20px;line-height:1.7"><li><code>tools/novo-longrun.sh &lt;proyecto&gt; &lt;slug&gt;</code></li><li><code>goal.md</code> + tests congelados (el test es el juez).</li><li><code>prompt.md</code> + <code>loop.env</code> — copie del ejemplo <code>longrun/2026-10-01-medir-sessao/</code>.</li><li><code>tools/loop-longrun.sh &lt;carpeta&gt;</code> (en tmux o en segundo plano).</li><li>Se detiene solo: concluido, estancamiento o tope. Verifique aparte y mida.</li></ol></div>
-  </div>
-  <div class="card" style="margin-top:18px"><h3>Mantenimiento</h3><p>Para encontrar algo dicho en cualquier sesión (Codex o Claude): <code>recall "término" --projeto X --desde AAAA-MM-DD</code>. Las alertas del vigía quedan en <code>~/.local/state/arckhe-execucao-longa/alertas.log</code> (y en notify-send). <code>tools/arquivar-sessoes.py</code> muestra cuánto espacio ocupan las sesiones antiguas; <code>--aplicar</code> las comprime y <code>--restaurar</code> devuelve una. Ejemplo completo de ejecución: <code>longrun/2026-10-01-medir-sessao/</code>.</p></div>
-</div></section>
-
-<section id="criterios"><div class="wrap">
-  <span class="chip">Criterio de listo</span>
-  <h2>Cómo saber si un criterio de éxito es bueno</h2>
-  <p class="sub">Un buen criterio lo puede comprobar alguien de fuera sin confiar en el agente, y el agente no puede cumplirlo con un atajo. En ejecuciones largas, el mínimo es el nivel 3.</p>
-  <div class="grid g3">
-    <div class="card"><h3>0 · Vago</h3><p>"Dejar el sitio bien". Nadie sabe cuándo terminó.</p></div>
-    <div class="card"><h3>1 · Subjetivo</h3><p>"Código revisado y limpio". El agente se autoaprueba.</p></div>
-    <div class="card"><h3>2 · Burlable</h3><p>"0 fallos", "20 páginas". Puede borrar tests o generar páginas vacías.</p></div>
-    <div class="card"><h3>3 · Protegido ✅</h3><p>Comando + candado: "0 fallos <b>y</b> ≥ 48 tests <b>y</b> tests/ intacto". Mínimo aceptado.</p></div>
-    <div class="card"><h3>4 · Independiente</h3><p>Nivel 3 + verificación externa: e2e real, evaluador separado, muestra humana. Cuando el error cuesta caro.</p></div>
-  </div>
-  <div class="grid g2" style="margin-top:18px">
-    <div class="card"><h3>5 preguntas (cada "no" baja el nivel)</h3>
-    <ol style="margin:8px 0 0;padding-left:20px;line-height:1.7">
-      <li>¿Se puede comprobar con un comando (<code>comando → salida esperada</code>)?</li>
-      <li>¿La respuesta es sí/no, sin "mejoró"?</li>
-      <li>¿Es imposible cumplirlo sin hacer el trabajo? Si no, falta un candado: conteo mínimo, archivo congelado, validador.</li>
-      <li>¿La prueba aparece en la salida? El evaluador del <code>/goal</code> en Claude solo lee la conversación.</li>
-      <li>¿Cubre <b>función</b> (hace lo que debía), <b>regresión</b> (no rompió el resto) y <b>límite</b> (no tocó lo que no debía)?</li>
-    </ol></div>
-    <div class="card"><h3>Ejemplo: "traducir la guía al inglés"</h3><p>❌ Nivel 0: la frase en sí. ⚠️ Nivel 2: "existe <code>guia/en/index.html</code>". ✅ Nivel 3–4: mismas <code>&lt;section id&gt;</code> que el PT, nada en portugués, enlaces internos responden 200, captura de pantalla revisada.<br><br><b>Señales de criterio malo:</b> "bueno", "limpio", "completo"; depende de que el agente diga que terminó; solo conteo; no dice qué no puede cambiar; verificación que tarda horas. El <code>templates/goal.md</code> ya trae la escala.</p></div>
-  </div>
-</div></section>
-
-<section id="contexto"><div class="wrap">
-  <span class="chip">Sesiones largas · cuidados</span>
-  <h2>Deterioro de contexto, caché y modo cola</h2>
-  <p class="sub">El <code>/goal</code> funciona, pero las sesiones con muchas compactaciones pierden el hilo. Detalles y fuentes en <a href="https://github.com/linnoff88-dev/arckhe-execucao-longa/blob/main/docs/pesquisa-goal-contexto-fila-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-goal-contexto-fila-2026-10.md</a> (en portugués).</p>
-  <div class="grid g2">
-    <div class="card"><h3>🧠 ¿El /goal se deteriora?</h3><p>No es el <code>/goal</code>, es la compactación repetida. El objetivo sobrevive, pero se pierde "qué está hecho / qué falta": el agente repite "voy a terminar y hacer commit", reabre trabajo y no converge (issue openai/codex #34095).</p></div>
-    <div class="card"><h3>🛡️ Cómo evitarlo</h3><p>Franjas de contexto, antes de la automática (~90–95%): <b>~50%</b> → anotar en <code>canal.md</code> hechos, aprendizajes y trampas; <b>~70%</b> → actualizar el estado y correr <code>/compact</code>; <b>~85% o 3.ª compactación</b> → <code>/session-handoff</code>, sesión nueva y <code>/prime</code>. En Claude Code un hook mide el % y avisa al agente una vez por franja. Un goal por funcionalidad.</p></div>
-    <div class="card"><h3>⏱️ Caché entre ciclos</h3><p>Si el orquestador duerme entre ciclos, despiértalo antes de que expire la caché: OpenAI 30 min (cada ~25), Claude 1 h (~55). Perder la caché cuesta de 12,5x a 25x. Despertar solo para mantener la caché compensa si hay trabajo en las próximas horas.</p></div>
-    <div class="card"><h3>📋 Modo cola</h3><p>Un backlog que crece: el orquestador toma la siguiente tarea, la despacha en una sesión corta, la verifica y la cierra. Se detiene cuando no hay tareas abiertas (patrón Symphony de OpenAI, sobre Linear). Empieza con una cola local en archivos.</p></div>
-    <div class="card"><h3>🔎 Memoria entre sesiones</h3><p>claude-mem funciona y sirve para recordar lo que ya se hizo en un proyecto, pero solo cubre Claude Code y guarda resúmenes, no lo que se dijo. Para buscar palabra por palabra en todo (Codex y Claude), use <code>recall "término"</code> (índice SQLite FTS5, F8). La limpieza con respaldo (F9) vació la cola antigua y cerró las sesiones trabadas. Análisis en <a href="https://github.com/linnoff88-dev/arckhe-execucao-longa/blob/main/docs/pesquisa-memoria-claude-mem-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-memoria-claude-mem-2026-10.md</a> (en portugués).</p></div>
-  </div>
-  <div class="card" style="margin-top:18px"><h3>Reglas del modo cola</h3>
-    <ul style="margin:8px 0 0;padding-left:20px;line-height:1.7">
-      <li>Una tarea por archivo en <code>longrun/&lt;ejecución&gt;/tasks/</code>, con estado y campo <code>evidencia:</code>.</li>
-      <li>Cerrar exige evidencia (salida de test, archivo, hash de commit) — si no, "cerrar sin hacer" se vuelve el atajo.</li>
-      <li>El agente crea como máximo 5 tareas por ejecución; más allá, quedan como <code>proposta</code> y esperan aprobación.</li>
-      <li>Cola vacía → detener workers, registrar en <code>progress.md</code> y parar. Linear/GitHub Issues solo con autorización para usar la API.</li>
-    </ul>
-  </div>
-</div></section>
-
-<section id="novidades"><div class="wrap">
-  <span class="chip">Investigación · jul–oct/2026</span>
-  <h2>Qué cambió y qué es mito</h2>
-  <p class="sub">Resumen de la investigación con fuentes en <a href="https://github.com/linnoff88-dev/arckhe-execucao-longa/blob/main/docs/pesquisa-web-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-web-2026-10.md</a> (en portugués).</p>
-  <div class="grid g2">
-    <div class="card"><h3>✅ Confirmado</h3><p><code>/goal</code>, <code>/compact</code>, <code>/resume</code> y <code>/fork</code> existen en Codex (docs oficiales). Los goals se reanudan tras el límite de uso (20/07) y tras el reinicio del daemon (17/09). Claude Code tiene <code>/goal</code> desde may/2026, con evaluador después de cada turno.</p></div>
-    <div class="card"><h3>🆕 Nuevos modelos</h3><p>GPT-6 Astra (03/09) mantiene notas entre ventanas de contexto. Claude Opus 5.5 (22/09) tiene 1M de contexto y lectura de caché a US$0,20/MTok.</p></div>
-    <div class="card"><h3>❓ Sin fuente</h3><p>La sesión de 11 días / 573 turnos / 1,3 GB no tiene fuente pública. Es plausible: hay reportes de logs de sesión de 0,7 a 2 GB.</p></div>
-    <div class="card"><h3>📐 No es un estándar oficial</h3><p>Los archivos de estado son una división de la misma idea del <code>PLANS.md</code> (OpenAI) y del <code>PROGRESS.md</code> + git (Anthropic).</p></div>
-  </div>
-</div></section>
-
-<section id="exemplos"><div class="wrap">
-  <span class="chip">Material de origen</span>
-  <h2>De dónde partió</h2>
-  <p class="sub">La infografía y la portada que originaron el proyecto, guardadas en <code>docs/origem/</code> junto con los cuatro textos.</p>
-  <div class="ex">
-    <figure><img src="../assets/ex1-es.jpg" alt="Infografía Codex — Ejecución Larga" loading="lazy"><figcaption>Infografía: /goal, ciclo continuo, archivos de estado, autonomía, compuertas y métricas.</figcaption></figure>
-    <figure><img src="../assets/ex2-es.jpg" alt="Portada: Ejecución larga, 11 días en la misma sesión" loading="lazy"><figcaption>Portada del experimento: 11 días en la misma sesión (cifra sin fuente pública).</figcaption></figure>
-  </div>
-</div></section>
-
-<section id="roadmap"><div class="wrap">
-  <span class="chip">Roadmap</span>
-  <h2>Fases del plan</h2>
-  <p class="sub">Detalles en <a href="https://github.com/linnoff88-dev/arckhe-execucao-longa/blob/main/docs/PLANO-EXECUCAO-LONGA.md" target="_blank" rel="noopener">docs/PLANO-EXECUCAO-LONGA.md</a> (en portugués).</p>
-  <div class="phase"><div class="tag">F0 ✓</div><div class="d"><strong>Documentación y plantillas</strong><span>Material de origen, investigación, plan y plantillas publicados.</span></div></div>
-  <div class="phase"><div class="tag">F1 ✓</div><div class="d"><strong>Piloto</strong><span>Ejecución larga real (medir-sessao): goal nivel 3, 14 tests congelados, loop headless — concluida en el 1.er ciclo, en 3 min, y verificada aparte.</span></div></div>
-  <div class="phase"><div class="tag">F2 ✓</div><div class="d"><strong>Medición</strong><span>tools/medir-sessao.py: lee 1,8 GB en ~9 s; coincide con el oráculo en 2 sesiones grandes y en una tercera nunca vista.</span></div></div>
-  <div class="phase"><div class="tag">F3 ✓</div><div class="d"><strong>Reglas</strong><span>Bloque de ejecución larga en las instrucciones globales de Claude y Codex; una sesión nueva lo sigue sin que se lo recuerden.</span></div></div>
-  <div class="phase"><div class="tag">F4 ✓</div><div class="d"><strong>Red de seguridad</strong><span>flock + timeout en los crons que llaman agentes, --max-turns, hook que pide releer tras compactar o retomar, resumen de compactación estructurado en Codex.</span></div></div>
-  <div class="phase"><div class="tag">F5 ✓</div><div class="d"><strong>Vigía de agente</strong><span>tools/vigia.py cada 10 min (timer de systemd): avisa ejecuciones detenidas, detenidas sin aviso u ociosas.</span></div></div>
-  <div class="phase"><div class="tag">F6 ◐</div><div class="d"><strong>Higiene</strong><span>tools/arquivar-sessoes.py listo y probado (comprime con verificación, restaura); no aplicado — solo 0,04 GB tenían más de 90 días.</span></div></div>
-  <div class="phase"><div class="tag">F7 ◐</div><div class="d"><strong>Experimento "hasta dónde llega"</strong><span>Curva retrospectiva hecha: la caché no cae con las compactaciones; sin compactar, el costo por turno crece ~5x. Falta el experimento prospectivo sesión única × modo cola.</span></div></div>
-  <div class="phase"><div class="tag">F8 ✓</div><div class="d"><strong>Búsqueda en el historial</strong><span>Comando <code>recall "término"</code>: índice SQLite FTS5 de todo lo dicho con Codex y Claude (sin salida de herramientas), reindexado cada hora. Hecho por una ejecución larga en 1 ciclo; 90 mil fragmentos, búsqueda en 0,02–0,04 s.</span></div></div>
-  <div class="phase"><div class="tag">F9 ✓</div><div class="d"><strong>Limpieza de claude-mem</strong><span>Hecha con respaldo: 7.904 mensajes pendientes antiguos y 3.860 sesiones trabadas (lotes automáticos de julio) tratados sin reprocesar; logs de 640 a 129 MB; la búsqueda y la captura siguen funcionando.</span></div></div>
-</div></section>
-
-<section id="relacionados"><div class="wrap">
-  <span class="chip">Relacionados</span>
-  <h2>Otros proyectos de ARCKHÉ sobre el tema</h2>
-  <div class="grid g3" style="margin-top:20px">
-    <a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener"><h3>🗂️ skillmanager3x</h3><p>Las skills session-handoff y prime que este hook activa: graban y retoman el handoff.</p></a>
-    <a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener"><h3>🧠 agente-claude-codex</h3><p>Núcleo portátil y handoff entre sesiones y agentes.</p></a>
-    <a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener"><h3>🧰 claude-session-kit</h3><p>Statusline, checkpoints y handoff antes del /clear.</p></a>
-    <a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener"><h3>🔁 loop-r</h3><p>Loops que se mejoran a sí mismos con evidencia y rollback.</p></a>
-  </div>
-</div></section>
-
-<footer>
-  <div class="wrap">
-    <div class="pill">Codex /goal</div><div class="pill">Claude Code</div><div class="pill">Markdown</div>
-    <p style="margin-top:18px">Ejecución Larga · investigación del 01/10/2026 ·
-      <a href="https://github.com/linnoff88-dev/arckhe-execucao-longa">linnoff88-dev/execucao-longa</a> ·
-      <a href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ AI</a></p>
-  </div>
-</footer>
-
-<script>
-  (function(){
-    var KEY='execucao-longa-theme';
-    var b=document.body, t=document.getElementById('themeToggle');
-    if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
-    t.addEventListener('click',function(){
-      var light=b.classList.toggle('light');
-      t.textContent=light?'☀️':'🌙';
-      localStorage.setItem(KEY, light?'light':'dark');
+- gasto de créditos / API de pago / deploy en producción</pre></div></div><div class="step"><div class="b">3</div><div><h3>Inicie el goal</h3><p>En Codex, pegue <code>templates/prompt-goal-codex.md</code> completado. Si el objetivo todavía es vago, ejecute <code>/plan</code> antes.</p><pre><span class="k">codex</span><span class="k">/goal</span> RESULTADO: ... VERIFICACIÓN: ... ESTADO: longrun/2026-10-01-meu-objetivo/
+<span class="c"># en Claude Code: la condición tiene que aparecer en la salida</span><span class="k">/goal</span><span class="s">la salida de npm test muestra 0 fallos y state.md dice "concluido"</span></pre></div></div><div class="step"><div class="b">4</div><div><h3>Acompañe sin interrumpir</h3><p>Vea el progreso, pause y reanude. Use fork para caminos alternativos.</p><pre><span class="k">/goals</span><span class="c"># lista goals y estado</span><span class="k">/goal pause</span><span class="c"># /goal resume para continuar</span><span class="k">/side</span><span class="c"># pregunta de estado sin detener el trabajo</span><span class="k">/fork</span><span class="c"># ramifica la sesión</span></pre></div></div><div class="step"><div class="b">5</div><div><h3>Sin interfaz: el loop headless</h3><p>Cada ciclo es un <code>codex exec</code> con stdin cerrado, timeout, tope de memoria y flock. Quien decide seguir es el test: el loop revierte cambios en tests protegidos, hace commit de checkpoint y se detiene por estancamiento.</p><pre><span class="c"># loop.env + prompt.md na pasta (copie de longrun/2026-10-01-medir-sessao/)</span><span class="k">arckhe-execucao-longa/tools/loop-longrun.sh</span> longrun/2026-10-01-meu-objetivo
+<span class="c"># se detiene solo: CONCLUIDO, 3 ciclos sin avance o tope de ciclos</span></pre></div></div><div class="step"><div class="b">6</div><div><h3>Cierre y mida</h3><p>Compruebe usted mismo (corra el test final, mire el hash de los tests) y registre en progress.md lo que muestra <code>medir-sessao.py</code>: duración, compactaciones, tokens, caché y salida de herramientas.</p><pre><span class="k">python3</span> arckhe-execucao-longa/tools/medir-sessao.py &lt;sessão.jsonl&gt;              <span class="c"># resumen: duración, compactaciones, caché</span><span class="k">python3</span> arckhe-execucao-longa/tools/medir-sessao.py &lt;sessão.jsonl&gt; --json --por-turno  <span class="c"># curva por turno</span></pre></div></div></div></section><section id="usar"><div class="wrap"><span class="chip">Para empezar</span><h2>Cómo usarlo todo</h2><p class="sub">Instálelo una vez por máquina. Después, cada objetivo largo sigue uno de dos caminos: interactivo (usted lo acompaña) o headless (corre solo).</p><div class="card"><h3>1 · Una vez por máquina</h3><ol style="margin:8px 0 0;padding-left:20px;line-height:1.7"><li>Clone el repo en <code>~/projetos/execucao-longa</code>.</li><li>Pegue <code>templates/AGENTS-long-run.md</code> en el <code>CLAUDE.md</code> y el <code>AGENTS.md</code> globales.</li><li>En <code>~/.claude/settings.json</code>, conecte <code>tools/hook-longrun.sh</code> a <b>PreCompact</b>, <b>SessionStart</b> (matcher <code>compact|resume</code>), <b>PostToolUse</b> y <b>UserPromptSubmit</b>: recuerda guardar antes de compactar, pide releer después y avisa las franjas de contexto (50/70/85%). Ponga <code>"cleanupPeriodDays": 365</code> para que Claude no borre las transcripciones a los 30 días.</li><li>Active el vigía: copie <code>tools/systemd/longrun-vigia.*</code> a <code>~/.config/systemd/user/</code> y corra <code>systemctl --user enable --now longrun-vigia.timer</code>.</li><li>En los crons que llaman agentes: <code>flock -n</code> + <code>timeout</code>.</li></ol></div><div class="grid g2" style="margin-top:18px"><div class="card"><h3>2A · Interactivo — usted acompaña</h3><ol style="margin:8px 0 0;padding-left:20px;line-height:1.7"><li><code>tools/novo-longrun.sh &lt;proyecto&gt; &lt;slug&gt;</code></li><li>Escriba el <code>goal.md</code> con criterios nivel 3.</li><li><code>/goal</code> en Codex o Claude Code con el prompt de <code>templates/</code>.</li><li>El hook pide releer el estado tras compactar o retomar; el vigía avisa si se traba.</li><li>Al final: <code>medir-sessao.py</code> y anótelo en <code>progress.md</code>.</li></ol></div><div class="card"><h3>2B · Headless — corre solo</h3><ol style="margin:8px 0 0;padding-left:20px;line-height:1.7"><li><code>tools/novo-longrun.sh &lt;proyecto&gt; &lt;slug&gt;</code></li><li><code>goal.md</code> + tests congelados (el test es el juez).</li><li><code>prompt.md</code> + <code>loop.env</code> — copie del ejemplo <code>longrun/2026-10-01-medir-sessao/</code>.</li><li><code>tools/loop-longrun.sh &lt;carpeta&gt;</code> (en tmux o en segundo plano).</li><li>Se detiene solo: concluido, estancamiento o tope. Verifique aparte y mida.</li></ol></div></div><div class="card" style="margin-top:18px"><h3>Mantenimiento</h3><p>Para encontrar algo dicho en cualquier sesión (Codex o Claude): <code>recall "término" --projeto X --desde AAAA-MM-DD</code>. Las alertas del vigía quedan en <code>~/.local/state/arckhe-execucao-longa/alertas.log</code> (y en notify-send). <code>tools/arquivar-sessoes.py</code> muestra cuánto espacio ocupan las sesiones antiguas; <code>--aplicar</code> las comprime y <code>--restaurar</code> devuelve una. Ejemplo completo de ejecución: <code>longrun/2026-10-01-medir-sessao/</code>.</p></div></div></section><section id="criterios"><div class="wrap"><span class="chip">Criterio de listo</span><h2>Cómo saber si un criterio de éxito es bueno</h2><p class="sub">Un buen criterio lo puede comprobar alguien de fuera sin confiar en el agente, y el agente no puede cumplirlo con un atajo. En ejecuciones largas, el mínimo es el nivel 3.</p><div class="grid g3"><div class="card"><h3>0 · Vago</h3><p>"Dejar el sitio bien". Nadie sabe cuándo terminó.</p></div><div class="card"><h3>1 · Subjetivo</h3><p>"Código revisado y limpio". El agente se autoaprueba.</p></div><div class="card"><h3>2 · Burlable</h3><p>"0 fallos", "20 páginas". Puede borrar tests o generar páginas vacías.</p></div><div class="card"><h3>3 · Protegido ✅</h3><p>Comando + candado: "0 fallos <b>y</b> ≥ 48 tests <b>y</b> tests/ intacto". Mínimo aceptado.</p></div><div class="card"><h3>4 · Independiente</h3><p>Nivel 3 + verificación externa: e2e real, evaluador separado, muestra humana. Cuando el error cuesta caro.</p></div></div><div class="grid g2" style="margin-top:18px"><div class="card"><h3>5 preguntas (cada "no" baja el nivel)</h3><ol style="margin:8px 0 0;padding-left:20px;line-height:1.7"><li>¿Se puede comprobar con un comando (<code>comando → salida esperada</code>)?</li><li>¿La respuesta es sí/no, sin "mejoró"?</li><li>¿Es imposible cumplirlo sin hacer el trabajo? Si no, falta un candado: conteo mínimo, archivo congelado, validador.</li><li>¿La prueba aparece en la salida? El evaluador del <code>/goal</code> en Claude solo lee la conversación.</li><li>¿Cubre <b>función</b> (hace lo que debía), <b>regresión</b> (no rompió el resto) y <b>límite</b> (no tocó lo que no debía)?</li></ol></div><div class="card"><h3>Ejemplo: "traducir la guía al inglés"</h3><p>❌ Nivel 0: la frase en sí. ⚠️ Nivel 2: "existe <code>guia/en/index.html</code>". ✅ Nivel 3–4: mismas <code>&lt;section id&gt;</code> que el PT, nada en portugués, enlaces internos responden 200, captura de pantalla revisada.<br><br><b>Señales de criterio malo:</b> "bueno", "limpio", "completo"; depende de que el agente diga que terminó; solo conteo; no dice qué no puede cambiar; verificación que tarda horas. El <code>templates/goal.md</code> ya trae la escala.</p></div></div></div></section><section id="contexto"><div class="wrap"><span class="chip">Sesiones largas · cuidados</span><h2>Deterioro de contexto, caché y modo cola</h2><p class="sub">El <code>/goal</code> funciona, pero las sesiones con muchas compactaciones pierden el hilo. Detalles y fuentes en <a href="https://github.com/linnoff88-dev/arckhe-execucao-longa/blob/main/docs/pesquisa-goal-contexto-fila-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-goal-contexto-fila-2026-10.md</a> (en portugués).</p><div class="grid g2"><div class="card"><h3>🧠 ¿El /goal se deteriora?</h3><p>No es el <code>/goal</code>, es la compactación repetida. El objetivo sobrevive, pero se pierde "qué está hecho / qué falta": el agente repite "voy a terminar y hacer commit", reabre trabajo y no converge (issue openai/codex #34095).</p></div><div class="card"><h3>🛡️ Cómo evitarlo</h3><p>Franjas de contexto, antes de la automática (~90–95%): <b>~50%</b> → anotar en <code>canal.md</code> hechos, aprendizajes y trampas; <b>~70%</b> → actualizar el estado y correr <code>/compact</code>; <b>~85% o 3.ª compactación</b> → <code>/session-handoff</code>, sesión nueva y <code>/prime</code>. En Claude Code un hook mide el % y avisa al agente una vez por franja. Un goal por funcionalidad.</p></div><div class="card"><h3>⏱️ Caché entre ciclos</h3><p>Si el orquestador duerme entre ciclos, despiértalo antes de que expire la caché: OpenAI 30 min (cada ~25), Claude 1 h (~55). Perder la caché cuesta de 12,5x a 25x. Despertar solo para mantener la caché compensa si hay trabajo en las próximas horas.</p></div><div class="card"><h3>📋 Modo cola</h3><p>Un backlog que crece: el orquestador toma la siguiente tarea, la despacha en una sesión corta, la verifica y la cierra. Se detiene cuando no hay tareas abiertas (patrón Symphony de OpenAI, sobre Linear). Empieza con una cola local en archivos.</p></div><div class="card"><h3>🔎 Memoria entre sesiones</h3><p>claude-mem funciona y sirve para recordar lo que ya se hizo en un proyecto, pero solo cubre Claude Code y guarda resúmenes, no lo que se dijo. Para buscar palabra por palabra en todo (Codex y Claude), use <code>recall "término"</code> (índice SQLite FTS5, F8). La limpieza con respaldo (F9) vació la cola antigua y cerró las sesiones trabadas. Análisis en <a href="https://github.com/linnoff88-dev/arckhe-execucao-longa/blob/main/docs/pesquisa-memoria-claude-mem-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-memoria-claude-mem-2026-10.md</a> (en portugués).</p></div></div><div class="card" style="margin-top:18px"><h3>Reglas del modo cola</h3><ul style="margin:8px 0 0;padding-left:20px;line-height:1.7"><li>Una tarea por archivo en <code>longrun/&lt;ejecución&gt;/tasks/</code>, con estado y campo <code>evidencia:</code>.</li><li>Cerrar exige evidencia (salida de test, archivo, hash de commit) — si no, "cerrar sin hacer" se vuelve el atajo.</li><li>El agente crea como máximo 5 tareas por ejecución; más allá, quedan como <code>proposta</code> y esperan aprobación.</li><li>Cola vacía → detener workers, registrar en <code>progress.md</code> y parar. Linear/GitHub Issues solo con autorización para usar la API.</li></ul></div></div></section><section id="novidades"><div class="wrap"><span class="chip">Investigación · jul–oct/2026</span><h2>Qué cambió y qué es mito</h2><p class="sub">Resumen de la investigación con fuentes en <a href="https://github.com/linnoff88-dev/arckhe-execucao-longa/blob/main/docs/pesquisa-web-2026-10.md" target="_blank" rel="noopener">docs/pesquisa-web-2026-10.md</a> (en portugués).</p><div class="grid g2"><div class="card"><h3>✅ Confirmado</h3><p><code>/goal</code>, <code>/compact</code>, <code>/resume</code> y <code>/fork</code> existen en Codex (docs oficiales). Los goals se reanudan tras el límite de uso (20/07) y tras el reinicio del daemon (17/09). Claude Code tiene <code>/goal</code> desde may/2026, con evaluador después de cada turno.</p></div><div class="card"><h3>🆕 Nuevos modelos</h3><p>GPT-6 Astra (03/09) mantiene notas entre ventanas de contexto. Claude Opus 5.5 (22/09) tiene 1M de contexto y lectura de caché a US$0,20/MTok.</p></div><div class="card"><h3>❓ Sin fuente</h3><p>La sesión de 11 días / 573 turnos / 1,3 GB no tiene fuente pública. Es plausible: hay reportes de logs de sesión de 0,7 a 2 GB.</p></div><div class="card"><h3>📐 No es un estándar oficial</h3><p>Los archivos de estado son una división de la misma idea del <code>PLANS.md</code> (OpenAI) y del <code>PROGRESS.md</code> + git (Anthropic).</p></div></div></div></section><section id="exemplos"><div class="wrap"><span class="chip">Material de origen</span><h2>De dónde partió</h2><p class="sub">La infografía y la portada que originaron el proyecto, guardadas en <code>docs/origem/</code> junto con los cuatro textos.</p><div class="ex"><figure><img src="../assets/ex1-es.jpg" alt="Infografía Codex — Ejecución Larga" loading="lazy"><figcaption>Infografía: /goal, ciclo continuo, archivos de estado, autonomía, compuertas y métricas.</figcaption></figure><figure><img src="../assets/ex2-es.jpg" alt="Portada: Ejecución larga, 11 días en la misma sesión" loading="lazy"><figcaption>Portada del experimento: 11 días en la misma sesión (cifra sin fuente pública).</figcaption></figure></div></div></section><section id="roadmap"><div class="wrap"><span class="chip">Roadmap</span><h2>Fases del plan</h2><p class="sub">Detalles en <a href="https://github.com/linnoff88-dev/arckhe-execucao-longa/blob/main/docs/PLANO-EXECUCAO-LONGA.md" target="_blank" rel="noopener">docs/PLANO-EXECUCAO-LONGA.md</a> (en portugués).</p><div class="phase"><div class="tag">F0 ✓</div><div class="d"><strong>Documentación y plantillas</strong><span>Material de origen, investigación, plan y plantillas publicados.</span></div></div><div class="phase"><div class="tag">F1 ✓</div><div class="d"><strong>Piloto</strong><span>Ejecución larga real (medir-sessao): goal nivel 3, 14 tests congelados, loop headless — concluida en el 1.er ciclo, en 3 min, y verificada aparte.</span></div></div><div class="phase"><div class="tag">F2 ✓</div><div class="d"><strong>Medición</strong><span>tools/medir-sessao.py: lee 1,8 GB en ~9 s; coincide con el oráculo en 2 sesiones grandes y en una tercera nunca vista.</span></div></div><div class="phase"><div class="tag">F3 ✓</div><div class="d"><strong>Reglas</strong><span>Bloque de ejecución larga en las instrucciones globales de Claude y Codex; una sesión nueva lo sigue sin que se lo recuerden.</span></div></div><div class="phase"><div class="tag">F4 ✓</div><div class="d"><strong>Red de seguridad</strong><span>flock + timeout en los crons que llaman agentes, --max-turns, hook que pide releer tras compactar o retomar, resumen de compactación estructurado en Codex.</span></div></div><div class="phase"><div class="tag">F5 ✓</div><div class="d"><strong>Vigía de agente</strong><span>tools/vigia.py cada 10 min (timer de systemd): avisa ejecuciones detenidas, detenidas sin aviso u ociosas.</span></div></div><div class="phase"><div class="tag">F6 ◐</div><div class="d"><strong>Higiene</strong><span>tools/arquivar-sessoes.py listo y probado (comprime con verificación, restaura); no aplicado — solo 0,04 GB tenían más de 90 días.</span></div></div><div class="phase"><div class="tag">F7 ◐</div><div class="d"><strong>Experimento "hasta dónde llega"</strong><span>Curva retrospectiva hecha: la caché no cae con las compactaciones; sin compactar, el costo por turno crece ~5x. Falta el experimento prospectivo sesión única × modo cola.</span></div></div><div class="phase"><div class="tag">F8 ✓</div><div class="d"><strong>Búsqueda en el historial</strong><span>Comando <code>recall "término"</code>: índice SQLite FTS5 de todo lo dicho con Codex y Claude (sin salida de herramientas), reindexado cada hora. Hecho por una ejecución larga en 1 ciclo; 90 mil fragmentos, búsqueda en 0,02–0,04 s.</span></div></div><div class="phase"><div class="tag">F9 ✓</div><div class="d"><strong>Limpieza de claude-mem</strong><span>Hecha con respaldo: 7.904 mensajes pendientes antiguos y 3.860 sesiones trabadas (lotes automáticos de julio) tratados sin reprocesar; logs de 640 a 129 MB; la búsqueda y la captura siguen funcionando.</span></div></div></div></section><section id="relacionados"><div class="wrap"><span class="chip">Relacionados</span><h2>Otros proyectos de ARCKHÉ sobre el tema</h2><div class="grid g3" style="margin-top:20px"><a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener"><h3>🗂️ skillmanager3x</h3><p>Las skills session-handoff y prime que este hook activa: graban y retoman el handoff.</p></a><a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener"><h3>🧠 agente-claude-codex</h3><p>Núcleo portátil y handoff entre sesiones y agentes.</p></a><a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener"><h3>🧰 claude-session-kit</h3><p>Statusline, checkpoints y handoff antes del /clear.</p></a><a class="card" href="https://linnoff88-dev.github.io/arckhe-execucao-longa/" target="_blank" rel="noopener"><h3>🔁 loop-r</h3><p>Loops que se mejoran a sí mismos con evidencia y rollback.</p></a></div></div></section><footer><div class="wrap"><div class="pill">Codex /goal</div><div class="pill">Claude Code</div><div class="pill">Markdown</div><p style="margin-top:18px">Ejecución Larga · investigación del 01/10/2026 ·
+<a href="https://github.com/linnoff88-dev/arckhe-execucao-longa">linnoff88-dev/execucao-longa</a> ·
+<a href="https://linnoff88-dev.github.io/arckhe-ai/">Arckhé</a></p></div></footer><script>
+(function(){
+var KEY='execucao-longa-theme';
+var b=document.body, t=document.getElementById('themeToggle');
+if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
+t.addEventListener('click',function(){
+var light=b.classList.toggle('light');
+t.textContent=light?'☀️':'🌙';
+localStorage.setItem(KEY, light?'light':'dark');
+});
+})();
+</script><script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  })();
-</script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body></html>
