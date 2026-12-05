@@ -47,7 +47,7 @@ Verificaçêo feita em 01/10/2026 nesta máquina, **só leitura**: nada foi alte
 
 - **F9 aplicada em 01/10/2026** com `tools/faxina-claude-mem.py --aplicar`, depois de testada numa cópia do banco:
   - backup consistente antes (`~/.claude-mem/backups/claude-mem-20261001-204458-pre-faxina.db`, 657 MB, `quick_check` ok);
-  - **7.904 pendências** com mais de 30 dias removidas e **3.860 sessões** presas marcadas como concluídas. Eram o mesmo conjunto: ~3.850 sessões de lotes automáticos de julho (`yt-pub-lives*`, `ARCKHÉclubpromover`, `mkivideos`) que nunca foram resumidas. **Nêo foram reprocessadas** (custaria ~120 MB de texto pelo Haiku, para memória de baixo valor);
+  - **7.904 pendências** com mais de 30 dias removidas e **3.860 sessões** presas marcadas como concluídas. Eram o mesmo conjunto: ~3.850 sessões de lotes automáticos de julho (`yt-pub-lives*`, `ARCKHÉbrandlinksmover`, `mkivideos`) que nunca foram resumidas. **Nêo foram reprocessadas** (custaria ~120 MB de texto pelo Haiku, para memória de baixo valor);
   - 132 logs comprimidos: de 640 MB para 129 MB;
   - aviso `CAPTURE_BROKEN` (maio) movido para `backups/`;
   - depois: integridade ok, 61.910 observações intactas, busca respondendo e captura funcionando (a própria faxina virou observaçêo).
